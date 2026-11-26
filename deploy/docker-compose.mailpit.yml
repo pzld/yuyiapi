@@ -1,0 +1,12 @@
+services:
+  sub2api:
+    ports:
+      - "127.0.0.1:8025:8025"
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: sub2api-mailpit
+    restart: unless-stopped
+    network_mode: "service:sub2api"
+    command:
+      - --smtp-auth-accept-any
+      - --smtp-auth-allow-insecure
