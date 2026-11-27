@@ -2,6 +2,19 @@ export default {
   dashboard: {
     title: 'Dashboard',
     welcomeMessage: "Welcome back! Here's an overview of your account.",
+    gettingStarted: {
+      title: 'Get started with the API',
+      fund: 'Add funds',
+      fundHint: 'Fund your balance for pay-as-you-go models.',
+      topUp: 'Top up',
+      key: 'Set up an API key',
+      keyHint: 'Choose a group that supports your model when creating a key.',
+      openKeys: 'Open API keys',
+      request: 'Send your first request',
+      requestHint: 'Select Use Key in the key list to copy your client configuration. Then check the result in Usage.',
+      guide: 'View the API quickstart',
+      prices: 'Models and pricing'
+    },
     balance: 'Balance',
     apiKeys: 'API Keys',
     todayRequests: 'Today Requests',

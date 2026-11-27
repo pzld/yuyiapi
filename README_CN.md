@@ -32,6 +32,8 @@ YuYiAPI 是一个 AI API 网关平台，用于分发和管理 AI 产品订阅的
 
 ## 核心功能
 
+SaaS 测试环境、验收与回滚步骤见 [上线与验收指南](docs/SAAS_RELEASE_CN.md)。
+
 - **多账号管理** - 支持多种上游账号类型（OAuth、API Key）
 - **API Key 分发** - 为用户生成和管理 API Key
 - **精确计费** - Token 级别的用量追踪和成本计算

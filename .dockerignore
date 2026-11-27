@@ -13,6 +13,8 @@
 docs/
 !docs/PAYMENT.md
 !docs/PAYMENT_CN.md
+!docs/legal/
+!docs/legal/api-quickstart.*.md
 
 # IDE
 .idea/

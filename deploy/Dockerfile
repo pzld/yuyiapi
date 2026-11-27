@@ -31,6 +31,7 @@ RUN pnpm install --frozen-lockfile
 # Copy frontend source and bundled guides.
 COPY frontend/ ./
 COPY docs/PAYMENT.md docs/PAYMENT_CN.md /app/docs/
+COPY docs/legal/api-quickstart.*.md /app/docs/legal/
 RUN pnpm run build
 
 # -----------------------------------------------------------------------------

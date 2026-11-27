@@ -37,6 +37,7 @@ RUN --mount=type=cache,id=sub2api-pnpm-store,target=/root/.local/share/pnpm/stor
 # Copy frontend source and bundled guides.
 COPY frontend/ ./
 COPY docs/PAYMENT.md docs/PAYMENT_CN.md /app/docs/
+COPY docs/legal/api-quickstart.*.md /app/docs/legal/
 RUN pnpm run build
 
 # -----------------------------------------------------------------------------

@@ -175,6 +175,14 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/quickstart',
+    redirect: '/legal/api-quickstart'
+  },
+  {
+    path: '/pricing',
+    redirect: '/model-plaza'
+  },
+  {
     path: '/model-plaza',
     name: 'ModelPlaza',
     component: () => import('@/views/ModelPlazaView.vue'),

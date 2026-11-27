@@ -2,6 +2,19 @@ export default {
   dashboard: {
     title: '仪表盘',
     welcomeMessage: '欢迎回来！这是您账户的概览。',
+    gettingStarted: {
+      title: '开始使用 API',
+      fund: '充值余额',
+      fundHint: '为按量付费的模型准备余额。',
+      topUp: '前往充值',
+      key: '准备 API 密钥',
+      keyHint: '创建密钥时选择支持所需模型的分组。',
+      openKeys: '打开 API 密钥',
+      request: '发送第一条请求',
+      requestHint: '在密钥列表点「使用密钥」，复制对应客户端的配置，然后到用量记录查看结果。',
+      guide: '查看 API 接入指南',
+      prices: '模型与价格'
+    },
     balance: '余额',
     apiKeys: 'API 密钥',
     todayRequests: '今日请求',
