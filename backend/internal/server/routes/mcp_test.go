@@ -10,7 +10,9 @@ import (
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
 	"github.com/Wei-Shaw/sub2api/internal/handler"
+	adminhandler "github.com/Wei-Shaw/sub2api/internal/handler/admin"
 	"github.com/Wei-Shaw/sub2api/internal/managementmcp"
+	"github.com/Wei-Shaw/sub2api/internal/pkg/usagestats"
 	"github.com/Wei-Shaw/sub2api/internal/server/middleware"
 	"github.com/Wei-Shaw/sub2api/internal/service"
 	"github.com/gin-gonic/gin"
@@ -185,7 +187,13 @@ func (r *mcpRouteSettingsRepo) SetMultiple(_ context.Context, values map[string]
 	return nil
 }
 
-func TestMCPDispatchRetainsBackendModeAndAdminCompliance(t *testing.T) {
+type mcpRouteDashboardRepo struct{ service.UsageLogRepository }
+
+func (mcpRouteDashboardRepo) GetDashboardStats(context.Context) (*usagestats.DashboardStats, error) {
+	return &usagestats.DashboardStats{TotalUsers: 12}, nil
+}
+
+func TestMCPDispatchRetainsBackendModeWithoutRequiringAdminCompliance(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	settings := service.NewSettingService(&mcpRouteSettingsRepo{values: map[string]string{}}, &config.Config{})
 	// UpdateSettings also updates the global backend-mode cache. Reset it on
@@ -195,6 +203,7 @@ func TestMCPDispatchRetainsBackendModeAndAdminCompliance(t *testing.T) {
 		require.NoError(t, settings.UpdateSettings(context.Background(), &service.SystemSettings{BackendModeEnabled: false}))
 	})
 	h := mcpRouteHandlers()
+	h.Admin.Dashboard = adminhandler.NewDashboardHandler(service.NewDashboardService(mcpRouteDashboardRepo{}, nil, nil, nil), nil)
 	user := &service.MCPPrincipal{GrantID: "user", UserID: 7, Role: service.RoleUser, Scope: service.MCPScopeUser, ReadOnly: true}
 	result := callMCPRouteTool(t, newMCPRouteTestEndpoint(h, user, settings, middleware.AuditLogMiddleware(mcpRouteNext)), "user_get_profile", map[string]any{})
 	require.True(t, result.Result.IsError)
@@ -203,7 +212,7 @@ func TestMCPDispatchRetainsBackendModeAndAdminCompliance(t *testing.T) {
 
 	admin := &service.MCPPrincipal{GrantID: "admin", UserID: 8, Role: service.RoleAdmin, Scope: service.MCPScopeAdmin, ReadOnly: true}
 	result = callMCPRouteTool(t, newMCPRouteTestEndpoint(h, admin, settings, middleware.AuditLogMiddleware(mcpRouteNext)), "admin_get_dashboard", map[string]any{})
-	require.True(t, result.Result.IsError)
-	require.Equal(t, http.StatusLocked, result.Result.Payload.HTTPStatus)
-	require.Contains(t, string(result.Result.Payload.Result), "ADMIN_COMPLIANCE_ACK_REQUIRED")
+	require.False(t, result.Result.IsError)
+	require.Equal(t, http.StatusOK, result.Result.Payload.HTTPStatus)
+	require.Contains(t, string(result.Result.Payload.Result), `"total_users":12`)
 }
