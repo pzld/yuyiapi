@@ -1159,7 +1159,7 @@ describe("admin SettingsView payment visible method controls", () => {
     );
   });
 
-  it("links payment guidance to README sections instead of removed payment docs", async () => {
+  it("links payment guidance to the in-app documentation", async () => {
     const wrapper = mountView();
 
     await flushPromises();
@@ -1178,9 +1178,6 @@ describe("admin SettingsView payment visible method controls", () => {
     expect(paymentLinks[1]?.attributes("href")).toBe(
       "/legal/payment-guide#payment-methods",
     );
-    for (const link of paymentLinks) {
-      expect(link.attributes("href")).toContain("docs/PAYMENT");
-    }
   });
 
   it("does not submit legacy visible payment method settings", async () => {
