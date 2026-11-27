@@ -17,8 +17,8 @@ const (
 	AdminComplianceVersion        = "v2026.11.27"
 	AdminComplianceDocumentPathZH = "docs/legal/admin-compliance.zh.md"
 	AdminComplianceDocumentPathEN = "docs/legal/admin-compliance.en.md"
-	AdminComplianceDocumentURLZH  = "https://github.com/pzld/yuyiapi/blob/main/docs/legal/admin-compliance.zh.md"
-	AdminComplianceDocumentURLEN  = "https://github.com/pzld/yuyiapi/blob/main/docs/legal/admin-compliance.en.md"
+	AdminComplianceDocumentURLZH  = "/legal/admin-compliance"
+	AdminComplianceDocumentURLEN  = "/legal/admin-compliance"
 	AdminComplianceAckPhraseZH    = "我已阅读、理解并同意 YuYiAPI 部署与运营合规确认"
 	AdminComplianceAckPhraseEN    = "I have read, understood, and agree to the YuYiAPI Deployment and Operation Compliance Acknowledgment"
 
