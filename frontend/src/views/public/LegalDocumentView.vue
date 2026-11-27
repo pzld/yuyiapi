@@ -90,7 +90,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
@@ -176,6 +176,10 @@ onMounted(async () => {
     loadError.value = true
   }
   loading.value = false
+  if (isPaymentGuide.value && route.hash) {
+    await nextTick()
+    document.getElementById(route.hash.slice(1))?.scrollIntoView()
+  }
 })
 </script>
 
