@@ -3,8 +3,8 @@ import { computed, ref } from 'vue'
 import adminComplianceAPI, { type AdminComplianceStatus } from '@/api/admin/compliance'
 import { getLocale } from '@/i18n'
 
-const FALLBACK_ZH_PHRASE = '我已阅读、理解并同意 YuYiAPI 部署与运营合规确认'
-const FALLBACK_EN_PHRASE = 'I have read, understood, and agree to the YuYiAPI Deployment and Operation Compliance Acknowledgment'
+const FALLBACK_ZH_PHRASE = '我已阅读、理解并同意 YuYiAPI 私有化部署与运营合规确认'
+const FALLBACK_EN_PHRASE = 'I have read, understood, and agree to the YuYiAPI Private Deployment and Operation Compliance Acknowledgment'
 
 export const useAdminComplianceStore = defineStore('adminCompliance', () => {
   const status = ref<AdminComplianceStatus | null>(null)
@@ -59,7 +59,7 @@ export const useAdminComplianceStore = defineStore('adminCompliance', () => {
   function requireAcknowledgement(partialStatus?: Partial<AdminComplianceStatus>): void {
     status.value = {
       required: true,
-      version: partialStatus?.version || status.value?.version || 'v2026.11.27',
+      version: partialStatus?.version || status.value?.version || 'v2026.11.27.1',
       document_path_zh: partialStatus?.document_path_zh || status.value?.document_path_zh || 'docs/legal/admin-compliance.zh.md',
       document_path_en: partialStatus?.document_path_en || status.value?.document_path_en || 'docs/legal/admin-compliance.en.md',
       document_url_zh: partialStatus?.document_url_zh || status.value?.document_url_zh || '/legal/admin-compliance',

@@ -10,7 +10,7 @@
 [![Redis](https://img.shields.io/badge/Redis-7+-DC382D.svg)](https://redis.io/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
 
-**AI API Gateway Platform for Subscription Quota Distribution**
+**YuYiAPI Private Deployment — AI API Gateway**
 
 English | [中文](README_CN.md) | [日本語](README_JA.md) | [yuyiapi.com](https://yuyiapi.com)
 
@@ -22,12 +22,11 @@ Please read the following carefully before using this project:
 
 - **🚨 Terms of Service Risk**: Using this project may violate the terms of service of Anthropic and other upstream providers. Please review the relevant providers' user agreements before use; all risks arising from such use are borne solely by the user.
 - **⚖️ Compliant Use**: Use this project only in compliance with the laws and regulations of your country or region. Any unlawful use is strictly prohibited.
-- **📖 Disclaimer**: This project is provided for technical learning and research purposes only. The authors assume no liability for account bans, service interruptions, data loss, or any other direct or indirect damages resulting from the use of this project.
-- **🚫 No Commercial Authorization**: The developers of this project have never authorized any individual or organization to conduct any form of commercial operation based on this project. Any commercial activity conducted in the name of or based on this project is unrelated to this project and its developers, and all resulting disputes, losses, and legal liabilities shall be borne solely by the party conducting such activity.
+- **📖 Instance Operation**: The operator is responsible for instance configuration, security, access control, data handling, and upstream account use. Providing services to others requires the applicable authorizations.
 
 ## Overview
 
-YuYiAPI is an AI API gateway platform designed to distribute and manage API quotas from AI product subscriptions. Users can access upstream AI services through platform-generated API Keys, while the platform handles authentication, billing, load balancing, and request forwarding.
+YuYiAPI Private Deployment is an AI API gateway that runs in an environment managed by the instance operator. It distributes and manages API quotas. Users can access upstream AI services through platform-generated API Keys, while the platform handles authentication, billing, load balancing, and request forwarding.
 
 ## Features
 
@@ -277,16 +276,8 @@ sub2api/
 
 ## License
 
-YuYiAPI is based on Sub2API. See the upstream project for its sponsors and community resources.
+YuYiAPI is based on Sub2API.
 
 This project is licensed under the [GNU Lesser General Public License v3.0](LICENSE) (or later).
 
 Copyright (c) 2026 Wesley Liddick
-
----
-
-<div align="center">
-
-**If you find this project useful, please give it a star!**
-
-</div>

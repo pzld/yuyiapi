@@ -14,13 +14,13 @@ import (
 )
 
 const (
-	AdminComplianceVersion        = "v2026.11.27"
+	AdminComplianceVersion        = "v2026.11.27.1"
 	AdminComplianceDocumentPathZH = "docs/legal/admin-compliance.zh.md"
 	AdminComplianceDocumentPathEN = "docs/legal/admin-compliance.en.md"
 	AdminComplianceDocumentURLZH  = "/legal/admin-compliance"
 	AdminComplianceDocumentURLEN  = "/legal/admin-compliance"
-	AdminComplianceAckPhraseZH    = "我已阅读、理解并同意 YuYiAPI 部署与运营合规确认"
-	AdminComplianceAckPhraseEN    = "I have read, understood, and agree to the YuYiAPI Deployment and Operation Compliance Acknowledgment"
+	AdminComplianceAckPhraseZH    = "我已阅读、理解并同意 YuYiAPI 私有化部署与运营合规确认"
+	AdminComplianceAckPhraseEN    = "I have read, understood, and agree to the YuYiAPI Private Deployment and Operation Compliance Acknowledgment"
 
 	settingKeyAdminComplianceAcknowledgement = "admin_compliance_acknowledgement"
 )
