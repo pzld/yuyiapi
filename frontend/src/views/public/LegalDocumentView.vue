@@ -96,12 +96,9 @@ import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import { useI18n } from 'vue-i18n'
 import Icon from '@/components/icons/Icon.vue'
-import { getLocale } from '@/i18n'
 import { sanitizeUrl } from '@/utils/url'
 import { useAppStore } from '@/stores/app'
 import type { LoginAgreementDocument } from '@/types'
-import zhAdminCompliance from '../../../../docs/legal/admin-compliance.zh.md?raw'
-import enAdminCompliance from '../../../../docs/legal/admin-compliance.en.md?raw'
 import zhPaymentGuide from '../../../../docs/PAYMENT_CN.md?raw'
 import enPaymentGuide from '../../../../docs/PAYMENT.md?raw'
 
@@ -120,7 +117,6 @@ marked.setOptions({
 })
 
 const documentId = computed(() => String(route.params.documentId || ''))
-const isAdminComplianceDocument = computed(() => documentId.value === 'admin-compliance')
 const isPaymentGuide = computed(() => documentId.value === 'payment-guide')
 const documents = computed(() => settings.value?.login_agreement_documents ?? [])
 const siteName = computed(() => settings.value?.site_name || 'YuYiAPI')
@@ -129,20 +125,13 @@ const siteLogo = computed(() => sanitizeUrl(settings.value?.site_logo || '', {
   allowDataUrl: true,
 }))
 const updatedAt = computed(() =>
-  (isAdminComplianceDocument.value || isPaymentGuide.value) ? '' : settings.value?.login_agreement_updated_at || ''
+  isPaymentGuide.value ? '' : settings.value?.login_agreement_updated_at || ''
 )
 const documentTypeLabel = computed(() =>
-  isPaymentGuide.value ? '' : isAdminComplianceDocument.value ? t('legal.adminCompliance') : t('legal.loginAgreement')
+  isPaymentGuide.value ? '' : t('legal.loginAgreement')
 )
 
 const currentDocument = computed<LoginAgreementDocument | null>(() => {
-  if (isAdminComplianceDocument.value) {
-    return {
-      id: 'admin-compliance',
-      title: t('adminCompliance.title'),
-      content_md: getLocale() === 'zh' ? zhAdminCompliance : enAdminCompliance
-    }
-  }
   if (isPaymentGuide.value) {
     const markdown = locale.value.startsWith('zh') ? zhPaymentGuide : enPaymentGuide
     const [title, ...body] = markdown.trim().split('\n')
