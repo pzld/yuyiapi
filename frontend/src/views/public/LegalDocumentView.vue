@@ -96,7 +96,6 @@ import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import { useI18n } from 'vue-i18n'
 import Icon from '@/components/icons/Icon.vue'
-import { getLocale } from '@/i18n'
 import { sanitizeUrl } from '@/utils/url'
 import { useAppStore } from '@/stores/app'
 import type { LoginAgreementDocument } from '@/types'
@@ -132,15 +131,16 @@ const updatedAt = computed(() =>
   (isAdminComplianceDocument.value || isPaymentGuide.value) ? '' : settings.value?.login_agreement_updated_at || ''
 )
 const documentTypeLabel = computed(() =>
-  isPaymentGuide.value ? '' : isAdminComplianceDocument.value ? t('legal.adminCompliance') : t('legal.loginAgreement')
+  isPaymentGuide.value || isAdminComplianceDocument.value ? '' : t('legal.loginAgreement')
 )
 
 const currentDocument = computed<LoginAgreementDocument | null>(() => {
   if (isAdminComplianceDocument.value) {
+    const markdown = locale.value.startsWith('zh') ? zhAdminCompliance : enAdminCompliance
     return {
       id: 'admin-compliance',
       title: t('adminCompliance.title'),
-      content_md: getLocale() === 'zh' ? zhAdminCompliance : enAdminCompliance
+      content_md: markdown.replace(/^# .+\r?\n+/, '')
     }
   }
   if (isPaymentGuide.value) {
