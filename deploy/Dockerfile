@@ -1,5 +1,5 @@
 # =============================================================================
-# Sub2API Multi-Stage Dockerfile
+# YuYiAPI Multi-Stage Dockerfile
 # =============================================================================
 # Stage 1: Build frontend
 # Stage 2: Build Go backend with embedded frontend
@@ -35,6 +35,7 @@ RUN pnpm install --frozen-lockfile
 # Copy only that subtree to keep the build dependency minimal.
 COPY frontend/ ./
 COPY docs/legal/ /app/docs/legal/
+COPY docs/PAYMENT.md docs/PAYMENT_CN.md /app/docs/
 RUN pnpm run build
 
 # -----------------------------------------------------------------------------
@@ -84,9 +85,9 @@ RUN VERSION_VALUE="${VERSION}" && \
 FROM ${ALPINE_IMAGE}
 
 # Labels
-LABEL maintainer="Wei-Shaw <github.com/Wei-Shaw>"
-LABEL description="Sub2API - AI API Gateway Platform"
-LABEL org.opencontainers.image.source="https://github.com/Wei-Shaw/sub2api"
+LABEL org.opencontainers.image.title="YuYiAPI"
+LABEL description="YuYiAPI - AI API Gateway Platform"
+LABEL org.opencontainers.image.url="https://yuyiapi.com"
 
 # Install runtime dependencies
 RUN apk add --no-cache \

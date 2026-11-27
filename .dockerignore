@@ -16,6 +16,8 @@ docs/
 # Docker build context even though docs/ is otherwise excluded.
 !docs/legal/
 !docs/legal/*.md
+!docs/PAYMENT.md
+!docs/PAYMENT_CN.md
 
 # IDE
 .idea/
