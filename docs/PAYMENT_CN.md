@@ -6,14 +6,14 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 
 ## 目录
 
-- [支持的支付方式](#支持的支付方式)
-- [快速开始](#快速开始)
-- [系统设置](#系统设置)
-- [服务商配置](#服务商配置)
-- [服务商实例管理](#服务商实例管理)
-- [Webhook 配置](#webhook-配置)
-- [支付流程](#支付流程)
-- [从 Sub2ApiPay 迁移](#从-sub2apipay-迁移)
+- [支持的支付方式](#payment-methods)
+- [快速开始](#quick-start)
+- [系统设置](#system-settings)
+- [服务商配置](#provider-configuration)
+- [服务商实例管理](#provider-instance-management)
+- [Webhook 配置](#webhook-configuration)
+- [支付流程](#payment-flow)
+- [从 Sub2ApiPay 迁移](#migration)
 
 ---
 
@@ -32,6 +32,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 
 ---
 
+<span id="quick-start"></span>
+
 ## 快速开始
 
 1. 进入管理后台 → **设置** → **支付设置** 标签页
@@ -41,6 +43,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 5. 用户即可在前端页面进行充值
 
 ---
+
+<span id="system-settings"></span>
 
 ## 系统设置
 
@@ -105,6 +109,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 
 ---
 
+<span id="provider-configuration"></span>
+
 ## 服务商配置
 
 每种服务商需要不同的凭证和参数。在 **服务商管理 → 添加服务商** 中选择类型后填写。
@@ -159,6 +165,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 
 ---
 
+<span id="provider-instance-management"></span>
+
 ## 服务商实例管理
 
 同一种服务商可以创建**多个实例**，实现负载均衡和风控：
@@ -183,6 +191,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 > 负载均衡时，系统会自动跳过超出限额的实例。
 
 ---
+
+<span id="webhook-configuration"></span>
 
 ## Webhook 配置
 
@@ -217,6 +227,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 - 支付成功后自动完成余额充值，无需人工干预
 
 ---
+
+<span id="payment-flow"></span>
 
 ## 支付流程
 
@@ -264,6 +276,8 @@ YuYiAPI 内置支付系统，支持用户自助充值，无需部署独立的支
 - 后台任务每 60 秒执行一次超时检查
 
 ---
+
+<span id="migration"></span>
 
 ## 从 Sub2ApiPay 迁移
 
