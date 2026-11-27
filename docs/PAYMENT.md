@@ -6,14 +6,14 @@ YuYiAPI has a built-in payment system that enables user self-service top-up with
 
 ## Table of Contents
 
-- [Supported Payment Methods](#supported-payment-methods)
+- [Supported Payment Methods](#payment-methods)
 - [Quick Start](#quick-start)
 - [System Settings](#system-settings)
 - [Provider Configuration](#provider-configuration)
 - [Provider Instance Management](#provider-instance-management)
 - [Webhook Configuration](#webhook-configuration)
 - [Payment Flow](#payment-flow)
-- [Migrating from Sub2ApiPay](#migrating-from-sub2apipay)
+- [Migrating from Sub2ApiPay](#migration)
 
 ---
 
@@ -32,6 +32,8 @@ YuYiAPI has a built-in payment system that enables user self-service top-up with
 
 ---
 
+<span id="quick-start"></span>
+
 ## Quick Start
 
 1. Go to Admin Dashboard → **Settings** → **Payment Settings** tab
@@ -41,6 +43,8 @@ YuYiAPI has a built-in payment system that enables user self-service top-up with
 5. Users can now top up from the frontend
 
 ---
+
+<span id="system-settings"></span>
 
 ## System Settings
 
@@ -97,6 +101,8 @@ Prevents users from repeatedly creating and canceling orders:
 
 ---
 
+<span id="provider-configuration"></span>
+
 ## Provider Configuration
 
 Each provider type requires different credentials. Select the type when adding a new provider instance in **Provider Management → Add Provider**.
@@ -151,6 +157,8 @@ International payment platform supporting multiple payment methods and currencie
 
 ---
 
+<span id="provider-instance-management"></span>
+
 ## Provider Instance Management
 
 You can create **multiple instances** of the same provider type for load balancing and risk control:
@@ -175,6 +183,8 @@ Each instance supports these limits:
 > During load balancing, instances that exceed their limits are automatically skipped.
 
 ---
+
+<span id="webhook-configuration"></span>
 
 ## Webhook Configuration
 
@@ -209,6 +219,8 @@ When adding a provider, the system auto-generates callback URLs from your site d
 - Balance top-up is processed automatically upon successful payment — no manual intervention needed
 
 ---
+
+<span id="payment-flow"></span>
 
 ## Payment Flow
 
@@ -256,6 +268,8 @@ User selects amount and payment method
 - The background job runs every 60 seconds to check for timed-out orders
 
 ---
+
+<span id="migration"></span>
 
 ## Migrating from Sub2ApiPay
 

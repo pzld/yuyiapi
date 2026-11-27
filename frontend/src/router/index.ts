@@ -755,10 +755,14 @@ const routes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(_to, _from, savedPosition) {
+  scrollBehavior(to, _from, savedPosition) {
     // Scroll to saved position when using browser back/forward
     if (savedPosition) {
       return savedPosition
+    }
+    if (to.name === 'LegalDocument' && to.hash) {
+      const anchor = document.getElementById(to.hash.slice(1))
+      if (anchor) return { el: anchor }
     }
     // Scroll to top for new routes
     return { top: 0 }
