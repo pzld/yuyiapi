@@ -697,6 +697,8 @@ export default {
           descriptionPlaceholder: '如：支持 OpenAI 格式请求',
           add: '添加端点',
         },
+        supportQQGroupUrl: 'QQ群邀请链接',
+        supportQQGroupUrlHint: '粘贴 QQ 分享生成的 qm.qq.com 邀请链接，保存后会在控制台的联系客服菜单中显示。',
         contactInfo: '客服联系方式',
         contactInfoPlaceholder: '例如：QQ: 123456789',
         contactInfoHint: '填写客服联系方式，将展示在兑换页面、个人资料等位置',
@@ -719,8 +721,8 @@ export default {
           '⚠️ iframe 模式提示：部分网站设置了 X-Frame-Options 或 CSP 安全策略，禁止被嵌入到 iframe 中。如果页面显示空白或报错，请确认目标网站允许被嵌入，或考虑使用 HTML 模式自行构建页面内容。',
         compactHome: '简洁首页',
         compactHomeHint: '未设置自定义首页内容时，展示简洁的站点信息页面。',
-        hideCcsImportButton: '隐藏 CCS 导入按钮',
-        hideCcsImportButtonHint: '启用后将在 API Keys 页面隐藏"导入 CCS"按钮'
+        ccsImportButton: '显示 CC Switch 导入按钮',
+        ccsImportButtonHint: '开启后，用户可在 API 密钥页面导入配置到 CC Switch。'
       },
       purchase: {
         title: '充值/订阅页面',

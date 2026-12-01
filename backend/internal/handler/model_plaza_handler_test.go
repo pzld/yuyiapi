@@ -7,7 +7,9 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
 	"github.com/Wei-Shaw/sub2api/internal/server/middleware"
@@ -283,9 +285,10 @@ func (plazaVaryGroupRepo) ListActive(context.Context) ([]service.Group, error) {
 func TestModelPlazaHandler_VaryKeepsCORSOrigin(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	h := NewModelPlazaHandler(
-		service.NewModelPlazaService(plazaVaryChannelRepo{}, plazaVaryGroupRepo{}, nil, nil, nil),
+		service.NewModelPlazaService(plazaVaryChannelRepo{}, plazaVaryGroupRepo{}, nil, nil, nil, nil, nil, nil),
 		nil,
 		service.NewSettingService(plazaVarySettingRepo{}, &config.Config{}),
+		nil,
 	)
 	r := gin.New()
 	r.Use(middleware.CORS(config.CORSConfig{AllowedOrigins: []string{"https://a.example", "https://b.example"}}))
@@ -304,4 +307,48 @@ func TestModelPlazaHandler_VaryKeepsCORSOrigin(t *testing.T) {
 		// 共享缓存需同时按来源与语言区分，否则 A 来源的响应可能被复用给 B。
 		require.Equal(t, []string{"Origin", "Accept-Language"}, w.Header().Values("Vary"))
 	}
+}
+
+func TestModelPlazaHealthRequiresCoverageAndEnoughSamples(t *testing.T) {
+	asOf := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+	latency := int64(900)
+	result := &service.ChannelMonitorV2List[service.ChannelMonitorV2ModelRow]{
+		Coverage: service.ChannelMonitorV2Coverage{DataThrough: asOf},
+		Items: []service.ChannelMonitorV2ModelRow{
+			{
+				Platform: "openai", Model: "sampled",
+				Metrics: service.ChannelMonitorV2Metric{SuccessRate: 0.99, TTFT: service.ChannelMonitorV2Latency{P50Ms: &latency}},
+				Health:  service.ChannelMonitorV2Health{ErrorRate: "healthy", TTFT: "healthy"},
+			},
+			{
+				Platform: "openai", Model: "low-traffic",
+				Health: service.ChannelMonitorV2Health{ErrorRate: "unknown"},
+			},
+			{
+				Platform: "anthropic", Model: "non-streaming",
+				Metrics: service.ChannelMonitorV2Metric{SuccessRate: 0.8},
+				Health:  service.ChannelMonitorV2Health{ErrorRate: "warning", TTFT: "unknown"},
+			},
+		},
+	}
+	require.Empty(t, projectPlazaHealth(result))
+	result.Coverage.CoverageComplete = true
+	require.Equal(t, []modelPlazaHealth{
+		{Platform: "openai", Model: "sampled", SuccessRate: 0.99, TTFTP50Ms: &latency, State: "healthy", DataThrough: asOf},
+		{Platform: "anthropic", Model: "non-streaming", SuccessRate: 0.8, State: "warning", DataThrough: asOf},
+	}, projectPlazaHealth(result))
+}
+
+func TestParseBOCExchangeRateUsesLatestCashlessQuotes(t *testing.T) {
+	page := `<table id="priceTable">
+		<tr><td>港币</td><td>85.05</td><td>84.1</td><td>85.18</td></tr>
+		<tr><td>美元</td><td>664.08</td><td>663.02</td><td>666.87</td><td>667.53</td><td>670.69</td><td>2026/12/01 11:59:20</td><td>11:59:20</td></tr>
+	</table>`
+	rate, err := parseBOCExchangeRate(strings.NewReader(page))
+	require.NoError(t, err)
+	require.InDelta(t, 6.65475, rate.USDToCNY, 0.0000001)
+	require.Equal(t, "2026-12-01T11:59:20+08:00", rate.PublishedAt.Format(time.RFC3339))
+
+	_, err = parseBOCExchangeRate(strings.NewReader(strings.Replace(page, "<td>664.08</td>", "<td></td>", 1)))
+	require.Error(t, err)
 }

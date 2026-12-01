@@ -1,7 +1,9 @@
 package handler
 
 import (
+	"errors"
 	"log/slog"
+	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
 	"github.com/Wei-Shaw/sub2api/internal/server/middleware"
@@ -21,6 +23,8 @@ type ModelPlazaHandler struct {
 	plazaService   *service.ModelPlazaService
 	apiKeyService  *service.APIKeyService
 	settingService *service.SettingService
+	monitorService *service.ChannelMonitorV2Service
+	exchangeRate   plazaExchangeRateCache
 }
 
 // NewModelPlazaHandler 创建模型广场 handler。
@@ -28,11 +32,13 @@ func NewModelPlazaHandler(
 	plazaService *service.ModelPlazaService,
 	apiKeyService *service.APIKeyService,
 	settingService *service.SettingService,
+	monitorService *service.ChannelMonitorV2Service,
 ) *ModelPlazaHandler {
 	return &ModelPlazaHandler{
 		plazaService:   plazaService,
 		apiKeyService:  apiKeyService,
 		settingService: settingService,
+		monitorService: monitorService,
 	}
 }
 
@@ -160,6 +166,116 @@ func (h *ModelPlazaHandler) Get(c *gin.Context) {
 		Description: rt.Description,
 		Groups:      out,
 	})
+}
+
+// modelPlazaHealth is the public projection of the gateway's own monitoring data.
+type modelPlazaHealth struct {
+	Platform    string    `json:"platform"`
+	Model       string    `json:"model"`
+	SuccessRate float64   `json:"success_rate"`
+	TTFTP50Ms   *int64    `json:"ttft_p50_ms,omitempty"`
+	State       string    `json:"state"`
+	DataThrough time.Time `json:"data_through"`
+}
+
+// GetHealth returns seven-day health for models with enough public group traffic.
+func (h *ModelPlazaHandler) GetHealth(c *gin.Context) {
+	if h.settingService == nil {
+		response.NotFound(c, "Model plaza is not enabled")
+		return
+	}
+	ctx := c.Request.Context()
+	rt := h.settingService.GetModelPlazaRuntime(ctx)
+	if !rt.Enabled {
+		response.NotFound(c, "Model plaza is not enabled")
+		return
+	}
+	if _, authed := middleware.GetAuthSubjectFromContext(c); rt.RequireAuth && !authed {
+		response.Unauthorized(c, "Authentication required")
+		return
+	}
+	c.Header("Cache-Control", "private, max-age=60")
+	empty := []modelPlazaHealth{}
+	if h.monitorService == nil || !h.settingService.GetChannelMonitorRuntime(ctx).PassiveAggregationAllowed() {
+		response.Success(c, empty)
+		return
+	}
+	groupIDs, err := h.plazaService.ListPublicHealthGroupIDs(ctx)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	if len(groupIDs) == 0 {
+		response.Success(c, empty)
+		return
+	}
+	filter, err := h.monitorService.ParseFilter("7d", nil, nil, nil)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	filter.AllowedGroupIDs = groupIDs
+	filter.RestrictGroups = true
+	result, err := h.monitorService.Models(ctx, filter, false)
+	if errors.Is(err, service.ErrChannelMonitorDisabled) {
+		response.Success(c, empty)
+		return
+	}
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, projectPlazaHealth(result))
+}
+
+func projectPlazaHealth(result *service.ChannelMonitorV2List[service.ChannelMonitorV2ModelRow]) []modelPlazaHealth {
+	out := []modelPlazaHealth{}
+	if result == nil || !result.Coverage.CoverageComplete || result.Coverage.DataThrough.IsZero() {
+		return out
+	}
+	for _, row := range result.Items {
+		if row.Health.ErrorRate == "" || row.Health.ErrorRate == "unknown" {
+			continue
+		}
+		var ttft *int64
+		if row.Health.TTFT != "" && row.Health.TTFT != "unknown" {
+			ttft = row.Metrics.TTFT.P50Ms
+		}
+		out = append(out, modelPlazaHealth{
+			Platform: row.Platform, Model: row.Model, SuccessRate: row.Metrics.SuccessRate,
+			TTFTP50Ms: ttft, State: row.Health.ErrorRate, DataThrough: result.Coverage.DataThrough,
+		})
+	}
+	return out
+}
+
+// HomeModels returns model IDs that can lead directly to a key the visitor can create.
+func (h *ModelPlazaHandler) HomeModels(c *gin.Context) {
+	c.Header("Cache-Control", "private, no-store")
+	ctx := c.Request.Context()
+	subject, authenticated := middleware.GetAuthSubjectFromContext(c)
+	var groups []service.Group
+	if authenticated {
+		var err error
+		groups, err = h.apiKeyService.GetAvailableGroups(ctx, subject.UserID)
+		if err != nil {
+			response.ErrorFrom(c, err)
+			return
+		}
+		if groups == nil {
+			groups = []service.Group{}
+		}
+	} else if h.settingService != nil && h.settingService.GetModelPlazaRuntime(ctx).RequireAuth {
+		response.Success(c, []service.HomeModel{})
+		return
+	}
+
+	models, err := h.plazaService.ListHomeModels(ctx, groups)
+	if err != nil {
+		response.ErrorFrom(c, err)
+		return
+	}
+	response.Success(c, models)
 }
 
 // filterPlazaVisibleGroups 按登录态裁剪分组可见性。

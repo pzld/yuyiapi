@@ -230,6 +230,8 @@ security:
 # 网关配置
 # =============================================================================
 gateway:
+  # 自带 Key 专用模式。独立的 /byok/v1 接入在普通平台模式下仍可用。
+  byok_only: false
   # Minimum max_output_tokens when converting Chat Completions or Anthropic requests to Responses (minimum 16, default 128)
   # Chat Completions 或 Anthropic 请求转换为 Responses 时的最小 max_output_tokens（最小 16，默认 128）
   min_output_tokens: 128

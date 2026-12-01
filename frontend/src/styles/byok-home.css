@@ -1,0 +1,329 @@
+.byok-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+  background: var(--ui-mesh-gradient);
+}
+
+.byok-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(var(--ui-link) / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ui-link) / 0.09) 1px, transparent 1px);
+  background-size: 2.25rem 2.25rem;
+  mask-image: radial-gradient(ellipse at 84% 20%, rgb(var(--ui-foreground)), transparent 64%);
+}
+
+.byok-hero-layout {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.byok-hero-copy {
+  min-width: 0;
+}
+
+.byok-product-label {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  margin-block-end: 1.15rem;
+  color: rgb(var(--ui-link));
+  font-size: 0.875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.byok-product-label::before {
+  width: 1.5rem;
+  height: 2px;
+  flex: none;
+  background: currentColor;
+  content: '';
+}
+
+.byok-display {
+  font-size: clamp(2rem, 5.25vw, 3.85rem);
+  font-weight: 760;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.byok-display span {
+  display: block;
+  color: rgb(var(--ui-link));
+}
+
+.byok-hero-copy .byok-lead {
+  margin-block-start: 1.25rem;
+}
+
+.byok-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-block-start: 1.5rem;
+}
+
+.byok-terminal {
+  box-shadow: var(--ui-shadow-panel-hover);
+}
+
+.byok-terminal-header {
+  background: rgb(var(--ui-code-text) / 0.04);
+}
+
+.byok-terminal-body {
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+}
+
+.byok-terminal-endpoint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.7rem;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.byok-terminal-endpoint span {
+  padding: 0.2rem 0.45rem;
+  border-radius: calc(var(--ui-radius-control) / 2);
+  background: rgb(var(--ui-code-accent) / 0.12);
+  color: rgb(var(--ui-code-accent));
+  font-family: ui-monospace, monospace;
+}
+
+.byok-terminal pre {
+  margin-block-start: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.75rem, 1.3vw, 0.875rem);
+  line-height: 1.65;
+}
+
+.byok-code-muted {
+  color: rgb(var(--ui-code-muted));
+}
+
+.byok-code-value,
+.byok-terminal-link {
+  color: rgb(var(--ui-code-accent));
+}
+
+.byok-terminal-footer {
+  border-top: 1px solid rgb(var(--ui-code-border));
+}
+
+.byok-terminal-link {
+  display: flex;
+  min-height: 2.75rem;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(1rem, 2.5vw, 1.65rem);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.byok-terminal-link:hover {
+  background: rgb(var(--ui-code-accent) / 0.08);
+}
+
+.byok-section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.byok-provider-section {
+  border-block: 1px solid rgb(var(--ui-border));
+  background: rgb(var(--ui-surface));
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.byok-provider-layout {
+  display: grid;
+  gap: 1.25rem clamp(1.75rem, 4vw, 3rem);
+}
+
+.byok-provider-section .byok-lead {
+  max-width: 36ch;
+  margin-block-start: 0.625rem;
+  font-size: 0.9375rem;
+}
+
+.byok-provider-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: start;
+  gap: 0.625rem;
+}
+
+.byok-provider-card {
+  display: flex;
+  min-height: 3.5rem;
+  gap: 0.5rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+  border: 1px solid rgb(var(--ui-border));
+  border-radius: var(--ui-radius-control);
+  background: rgb(var(--ui-canvas) / 0.55);
+  padding: 0.5rem clamp(0.5rem, 1vw, 0.75rem);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.byok-provider-icon {
+  display: grid;
+  width: 2rem;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: calc(var(--ui-radius-control) * 0.625);
+  background: rgb(var(--ui-logo-tile));
+}
+
+.byok-home-workflow {
+  padding-block: clamp(2.5rem, 6vw, 4.75rem);
+}
+
+.byok-workflow {
+  --step-size: 2rem;
+  display: grid;
+  gap: 0.95rem 0;
+  margin-block: 1.5rem 1.75rem;
+}
+
+.byok-workflow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--step-size) minmax(0, 1fr);
+  column-gap: 0.85rem;
+  align-items: start;
+}
+
+.byok-workflow li:not(:last-child)::before {
+  position: absolute;
+  inset: var(--step-size) auto -0.95rem calc(var(--step-size) / 2);
+  width: 1px;
+  background: rgb(var(--ui-border-strong));
+  content: '';
+}
+
+.byok-step-number {
+  display: grid;
+  width: var(--step-size);
+  aspect-ratio: 1;
+  grid-row: span 2;
+  place-items: center;
+  border: 1px solid rgb(var(--ui-link) / 0.24);
+  border-radius: 50%;
+  background: rgb(var(--ui-link) / 0.08);
+  color: rgb(var(--ui-link));
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.byok-workflow h3 {
+  align-self: center;
+  margin-block: 0.15rem 0.35rem;
+  font-weight: 720;
+}
+
+.byok-workflow p {
+  color: rgb(var(--ui-muted));
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 40rem) {
+  .byok-provider-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .byok-workflow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .byok-workflow li {
+    display: block;
+    padding-inline-end: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .byok-workflow li:not(:last-child)::before {
+    inset: calc(var(--step-size) / 2) 0 auto var(--step-size);
+    width: auto;
+    height: 1px;
+  }
+
+  .byok-workflow h3 {
+    margin-block-start: 0.85rem;
+  }
+}
+
+@media (min-width: 54rem) {
+  .byok-hero-layout {
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+  }
+
+  .byok-provider-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.15fr);
+    align-items: start;
+  }
+}
+
+@media (min-width: 70rem) {
+  .byok-provider-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .byok-hero-copy,
+  .byok-terminal {
+    animation: byok-hero-enter 360ms ease-out both;
+  }
+
+  .byok-terminal {
+    animation-delay: 70ms;
+  }
+
+  .byok-terminal-link {
+    transition: background-color 150ms ease;
+  }
+
+  .byok-terminal-link svg {
+    transition: transform 150ms ease;
+  }
+
+  .byok-terminal-link:hover svg,
+  .byok-terminal-link:focus-visible svg {
+    transform: translateX(0.2rem);
+  }
+}
+
+@keyframes byok-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

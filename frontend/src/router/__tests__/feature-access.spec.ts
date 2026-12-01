@@ -1,4 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { RouteRecordRaw } from 'vue-router'
 
 type NavigationGuard = (
   to: Record<string, any>,
@@ -8,6 +9,7 @@ type NavigationGuard = (
 
 const routerHarness = vi.hoisted(() => ({
   guard: null as NavigationGuard | null,
+  routes: [] as readonly RouteRecordRaw[],
 }))
 
 const authStore = vi.hoisted(() => ({
@@ -21,6 +23,7 @@ const authStore = vi.hoisted(() => ({
 const appStore = vi.hoisted(() => ({
   siteName: 'Sub2API',
   backendModeEnabled: false,
+  byokOnly: false,
   publicSettingsLoaded: false,
   cachedPublicSettings: null as null | {
     payment_enabled?: boolean
@@ -33,13 +36,16 @@ const appStore = vi.hoisted(() => ({
 
 vi.mock('vue-router', () => ({
   createWebHistory: vi.fn(() => ({})),
-  createRouter: vi.fn(() => ({
-    beforeEach: vi.fn((guard: NavigationGuard) => {
-      routerHarness.guard = guard
-    }),
-    afterEach: vi.fn(),
-    onError: vi.fn(),
-  })),
+  createRouter: vi.fn(({ routes }: { routes: readonly RouteRecordRaw[] }) => {
+    routerHarness.routes = routes
+    return {
+      beforeEach: vi.fn((guard: NavigationGuard) => {
+        routerHarness.guard = guard
+      }),
+      afterEach: vi.fn(),
+      onError: vi.fn(),
+    }
+  }),
 }))
 
 vi.mock('@/stores/auth', () => ({
@@ -90,6 +96,8 @@ function runGuard(meta: Record<string, unknown>, path: string) {
       path,
       fullPath: path,
       name: 'FeatureRoute',
+      hash: '#first-request',
+      query: { source: 'home' },
       params: {},
       meta: { requiresAuth: true, ...meta },
     },
@@ -108,12 +116,27 @@ describe('feature route guard', () => {
     authStore.isAuthenticated = true
     authStore.isAdmin = false
     authStore.isSimpleMode = false
+    appStore.byokOnly = false
     appStore.publicSettingsLoaded = false
     appStore.cachedPublicSettings = null
     appStore.fetchPublicSettings.mockReset()
   })
 
-  it('waits for the first public-settings request before deciding payment access', async () => {
+  it.each([
+    [true, '/legal/api-quickstart', '/quickstart'],
+    [false, '/quickstart', '/legal/api-quickstart'],
+  ])('routes old and new quickstart links when BYOK-only is %s', async (byokOnly, path, expected) => {
+    appStore.byokOnly = byokOnly
+    appStore.publicSettingsLoaded = true
+    const { navigation, next } = runGuard({ requiresAuth: false }, path)
+    await navigation
+
+    expect(next).toHaveBeenCalledWith({
+      path: expected, hash: '#first-request', query: { source: 'home' }, replace: true,
+    })
+  })
+
+  it('waits for the first public settings and opens /purchase when online payment is disabled', async () => {
     const deferred = createDeferred<{ payment_enabled: boolean }>()
     appStore.fetchPublicSettings.mockImplementation(async () => {
       const settings = await deferred.promise
@@ -122,19 +145,21 @@ describe('feature route guard', () => {
       return settings
     })
 
-    const { navigation, next } = runGuard({ requiresPayment: true }, '/purchase')
+    const purchase = routerHarness.routes.find(route => route.path === '/purchase')
+    expect(purchase).toBeDefined()
+    const { navigation, next } = runGuard(purchase?.meta ?? {}, '/purchase')
 
     await vi.waitFor(() => expect(appStore.fetchPublicSettings).toHaveBeenCalledTimes(1))
     expect(next).not.toHaveBeenCalled()
 
-    deferred.resolve({ payment_enabled: true })
+    deferred.resolve({ payment_enabled: false })
     await navigation
     expect(next).toHaveBeenCalledOnce()
     expect(next).toHaveBeenCalledWith()
   })
 
   it.each([
-    ['payment', { requiresPayment: true }, '/purchase'],
+    ['payment', { requiresPayment: true }, '/orders'],
     ['risk control', { requiresRiskControl: true }, '/admin/risk-control'],
     ['subscription', { requiresSubscription: true }, '/subscriptions'],
   ])('does not treat a failed %s settings load as explicitly disabled', async (_name, meta, path) => {

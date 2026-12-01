@@ -30,6 +30,7 @@ export interface RouteTitleOptions {
    * 仅充值 → 「充值」，仅订阅 → 「订阅」，缺省/两者都有 → 「充值/订阅」。
    */
   billingMode?: SiteBillingMode
+  manualRecharge?: boolean
 }
 
 export interface RouteMetaKeys {
@@ -49,6 +50,7 @@ export function resolveRouteMetaKeys(
   options: RouteTitleOptions = {},
 ): RouteMetaKeys {
   if (route.name === PURCHASE_ROUTE_NAME) {
+    if (options.manualRecharge) return { titleKey: 'nav.recharge' }
     if (options.billingMode === 'recharge_only') {
       return { titleKey: 'nav.recharge', descriptionKey: 'purchase.rechargeDescription' }
     }

@@ -6630,6 +6630,23 @@
                 </p>
               </div>
 
+              <div>
+                <label for="support-qq-group-url" class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  {{ t("admin.settings.site.supportQQGroupUrl") }}
+                </label>
+                <input
+                  id="support-qq-group-url"
+                  v-model.trim="form.support_qq_group_url"
+                  type="url"
+                  class="input"
+                  placeholder="https://qm.qq.com/q/…"
+                  aria-describedby="support-qq-group-url-hint"
+                />
+                <p id="support-qq-group-url-hint" class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  {{ t("admin.settings.site.supportQQGroupUrlHint") }}
+                </p>
+              </div>
+
               <!-- Doc URL -->
               <div>
                 <label
@@ -6700,19 +6717,23 @@
                 <Toggle v-model="form.compact_home_enabled" data-testid="compact-home-toggle" />
               </div>
 
-              <!-- Hide CCS Import Button -->
+              <!-- CC Switch Import Button -->
               <div
                 class="flex items-center justify-between border-t border-gray-100 pt-4 dark:border-dark-700"
               >
                 <div>
                   <label class="font-medium text-gray-900 dark:text-white">{{
-                    t("admin.settings.site.hideCcsImportButton")
+                    t("admin.settings.site.ccsImportButton")
                   }}</label>
                   <p class="text-sm text-gray-500 dark:text-gray-400">
-                    {{ t("admin.settings.site.hideCcsImportButtonHint") }}
+                    {{ t("admin.settings.site.ccsImportButtonHint") }}
                   </p>
                 </div>
-                <Toggle v-model="form.hide_ccs_import_button" />
+                <Toggle
+                  :model-value="!form.hide_ccs_import_button"
+                  :aria-label="t('admin.settings.site.ccsImportButton')"
+                  @update:model-value="form.hide_ccs_import_button = !$event"
+                />
               </div>
             </div>
           </div>
@@ -9770,6 +9791,7 @@ const form = reactive<SettingsForm>({
   site_subtitle: "Subscription to API Conversion Platform",
   api_base_url: "",
   contact_info: "",
+  support_qq_group_url: "",
   doc_url: "",
   home_content: "",
   compact_home_enabled: false,
@@ -11477,6 +11499,7 @@ async function saveSettings() {
       site_subtitle: form.site_subtitle,
       api_base_url: form.api_base_url,
       contact_info: form.contact_info,
+      support_qq_group_url: form.support_qq_group_url,
       doc_url: form.doc_url,
       home_content: form.home_content,
       compact_home_enabled: form.compact_home_enabled,

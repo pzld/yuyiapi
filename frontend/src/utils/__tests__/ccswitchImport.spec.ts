@@ -3,6 +3,7 @@ import {
   CC_SWITCH_USAGE_SCRIPT,
   GROK_CC_SWITCH_MODEL,
   OPENAI_CC_SWITCH_CODEX_MODEL,
+  buildBYOKCcSwitchImportDeeplink,
   buildCcSwitchImportDeeplink
 } from '@/utils/ccswitchImport'
 import type { GroupPlatform } from '@/types'
@@ -11,6 +12,33 @@ function paramsFromDeeplink(deeplink: string): URLSearchParams {
   const query = deeplink.split('?')[1] || ''
   return new URLSearchParams(query)
 }
+
+describe('BYOK CC Switch import', () => {
+  it.each(['claude', 'codex'] as const)('imports the selected %s upstream as Chat Completions', (clientType) => {
+    const model = 'qwen/qwen-plus'
+    const params = paramsFromDeeplink(buildBYOKCcSwitchImportDeeplink({
+      baseUrl: 'https://api.example.com/byok/v1/',
+      providerName: '羽翼',
+      apiKey: 'sk-yuyi-test',
+      model,
+      clientType
+    }))
+
+    expect(Object.fromEntries(params)).toMatchObject({
+      resource: 'provider',
+      app: clientType,
+      name: `羽翼 · ${model}`,
+      endpoint: 'https://api.example.com/byok/v1',
+      apiKey: 'sk-yuyi-test',
+      apiFormat: 'openai_chat',
+      model
+    })
+    expect(params.has('usageEnabled')).toBe(false)
+    if (clientType === 'claude') {
+      expect(Object.fromEntries(params)).toMatchObject({ haikuModel: model, sonnetModel: model, opusModel: model })
+    }
+  })
+})
 
 describe('ccswitchImport utils', () => {
   it('defaults OpenAI CC Switch imports to the current Codex model', () => {

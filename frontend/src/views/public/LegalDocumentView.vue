@@ -101,8 +101,6 @@ import { useAppStore } from '@/stores/app'
 import type { LoginAgreementDocument } from '@/types'
 import zhPaymentGuide from '../../../../docs/PAYMENT_CN.md?raw'
 import enPaymentGuide from '../../../../docs/PAYMENT.md?raw'
-import zhQuickstart from '../../../../docs/legal/api-quickstart.zh.md?raw'
-import enQuickstart from '../../../../docs/legal/api-quickstart.en.md?raw'
 
 type LegalDocumentIcon = 'document' | 'shield' | 'globe' | 'cog'
 
@@ -120,8 +118,6 @@ marked.setOptions({
 
 const documentId = computed(() => String(route.params.documentId || ''))
 const isPaymentGuide = computed(() => documentId.value === 'payment-guide')
-const isQuickstart = computed(() => documentId.value === 'api-quickstart')
-const isBuiltInDocument = computed(() => isPaymentGuide.value || isQuickstart.value)
 const documents = computed(() => settings.value?.login_agreement_documents ?? [])
 const siteName = computed(() => settings.value?.site_name || 'YuYiAPI')
 const siteLogo = computed(() => sanitizeUrl(settings.value?.site_logo || '', {
@@ -129,16 +125,15 @@ const siteLogo = computed(() => sanitizeUrl(settings.value?.site_logo || '', {
   allowDataUrl: true,
 }))
 const updatedAt = computed(() =>
-  isBuiltInDocument.value ? '' : settings.value?.login_agreement_updated_at || ''
+  isPaymentGuide.value ? '' : settings.value?.login_agreement_updated_at || ''
 )
 const documentTypeLabel = computed(() =>
-  isBuiltInDocument.value ? '' : t('legal.loginAgreement')
+  isPaymentGuide.value ? '' : t('legal.loginAgreement')
 )
 
 const currentDocument = computed<LoginAgreementDocument | null>(() => {
-  if (isBuiltInDocument.value) {
-    const zh = locale.value.startsWith('zh')
-    const markdown = isQuickstart.value ? (zh ? zhQuickstart : enQuickstart) : (zh ? zhPaymentGuide : enPaymentGuide)
+  if (isPaymentGuide.value) {
+    const markdown = locale.value.startsWith('zh') ? zhPaymentGuide : enPaymentGuide
     const [title, ...body] = markdown.trim().split('\n')
     return { id: documentId.value, title: title.replace(/^#\s+/, ''), content_md: body.join('\n') }
   }

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 
 import type { ApiKey } from '@/types'
 import { keysAPI } from '@/api'
@@ -10,8 +10,10 @@ const {
   listKeys,
   updateKey,
   getPublicSettings,
+  getBYOKSettings,
   getDashboardApiKeysUsage,
   getAvailableGroups,
+  getHomeModels,
   getUserGroupRates,
   showError,
   showSuccess,
@@ -22,14 +24,24 @@ const {
   listKeys: vi.fn(),
   updateKey: vi.fn(),
   getPublicSettings: vi.fn(),
+  getBYOKSettings: vi.fn(),
   getDashboardApiKeysUsage: vi.fn(),
   getAvailableGroups: vi.fn(),
+  getHomeModels: vi.fn(),
   getUserGroupRates: vi.fn(),
   showError: vi.fn(),
   showSuccess: vi.fn(),
   copyToClipboard: vi.fn(),
   isCurrentStep: vi.fn(),
   nextStep: vi.fn(),
+}))
+
+const route = reactive({ query: {} as Record<string, string> })
+const replaceRoute = vi.fn()
+
+vi.mock('vue-router', () => ({
+  useRoute: () => route,
+  useRouter: () => ({ replace: replaceRoute }),
 }))
 
 const messages: Record<string, string> = {
@@ -76,6 +88,13 @@ vi.mock('@/api', () => ({
     getAvailable: getAvailableGroups,
     getUserGroupRates,
   },
+}))
+
+vi.mock('@/api/modelPlaza', () => ({ modelPlazaAPI: { getHomeModels } }))
+
+vi.mock('@/api/byok', () => ({
+  BYOK_SETTINGS_PATH: '/user/byok',
+  getBYOKSettings,
 }))
 
 vi.mock('@/stores/app', () => ({
@@ -242,6 +261,7 @@ const mountView = async () => {
         SearchInput: SearchInputStub,
         Icon: IconStub,
         UseKeyModal: true,
+        BYOKDialog: true,
         BulkEditKeysModal: true,
         EndpointPopover: true,
         GroupBadge: true,
@@ -277,7 +297,9 @@ describe('user KeysView column settings', () => {
     updateKey.mockReset()
     vi.mocked(keysAPI.create).mockReset()
     getPublicSettings.mockReset()
+    getBYOKSettings.mockReset()
     getDashboardApiKeysUsage.mockReset()
+    getHomeModels.mockReset().mockResolvedValue([])
     getAvailableGroups.mockReset()
     getUserGroupRates.mockReset()
     showError.mockReset()
@@ -286,6 +308,8 @@ describe('user KeysView column settings', () => {
     isCurrentStep.mockReset()
     nextStep.mockReset()
 
+    route.query = {}
+    replaceRoute.mockReset()
     listKeys.mockResolvedValue({
       items: [createApiKey()],
       total: 1,
@@ -298,6 +322,48 @@ describe('user KeysView column settings', () => {
     getAvailableGroups.mockResolvedValue([])
     getUserGroupRates.mockResolvedValue({})
     isCurrentStep.mockReturnValue(false)
+  })
+
+  it.each([true, false])('respects the CC Switch visibility setting in BYOK mode (hidden: %s)', async (hidden) => {
+    getPublicSettings.mockResolvedValue({ byok_only: true, hide_ccs_import_button: hidden })
+    const wrapper = await mountView()
+
+    expect(wrapper.text().includes('keys.importToCcSwitch')).toBe(!hidden)
+    wrapper.unmount()
+  })
+
+  it('imports a model selected from the user’s BYOK configuration', async () => {
+    getPublicSettings.mockResolvedValue({ byok_only: true, api_base_url: 'https://api.example.com' })
+    getBYOKSettings.mockResolvedValue({
+      enabled_key_ids: [1],
+      credentials: [
+        { provider: 'deepseek', models: ['deepseek-chat'] },
+        { provider: 'qwen', models: ['qwen-plus'] },
+      ],
+    })
+    const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
+    const wrapper = await mountView()
+    try {
+      await getButtonByText(wrapper, 'keys.importToCcSwitch').trigger('click')
+      await flushPromises()
+      const dialog = wrapper.get('[role="dialog"]')
+      const [client, model] = dialog.findAll('select')
+      await client.setValue('codex')
+      await model.setValue('qwen/qwen-plus')
+      await dialog.get('button.btn-primary').trigger('click')
+
+      const url = new URL(String(openWindow.mock.calls[0]?.[0]))
+      expect(url.protocol).toBe('ccswitch:')
+      expect(Object.fromEntries(url.searchParams)).toMatchObject({
+        app: 'codex',
+        endpoint: 'https://api.example.com/byok/v1',
+        apiKey: 'sk-test-key',
+        model: 'qwen/qwen-plus',
+      })
+    } finally {
+      wrapper.unmount()
+      openWindow.mockRestore()
+    }
   })
 
   it.each([
@@ -563,6 +629,25 @@ describe('user KeysView column settings', () => {
     )
   })
 
+  it('creates an ungrouped key and opens its BYOK setup in launch mode', async () => {
+    getPublicSettings.mockResolvedValue({ byok_only: true })
+    const createdKey = createApiKey()
+    vi.mocked(keysAPI.create).mockResolvedValue(createdKey)
+    const wrapper = await mountView()
+    expect(getAvailableGroups).not.toHaveBeenCalled()
+    expect(wrapper.get('[data-test="columns"]').text().split(',')).not.toContain('group')
+
+    await wrapper.get('[data-tour="keys-create-btn"]').trigger('click')
+    expect(wrapper.find('[data-tour="key-form-group"]').exists()).toBe(false)
+    await wrapper.get('[data-tour="key-form-name"]').setValue('Launch key')
+    await wrapper.get('#key-form').trigger('submit')
+    await flushPromises()
+
+    expect(vi.mocked(keysAPI.create).mock.calls[0].slice(0, 2)).toEqual(['Launch key', null])
+    const dialog = wrapper.getComponent({ name: 'BYOKDialog' })
+    expect(dialog.props()).toMatchObject({ show: true, apiKey: createdKey })
+  })
+
   describe('create provider selection', () => {
     const platforms = ['anthropic', 'openai', 'kimi', 'zhipu', 'deepseek', 'minimax', 'gemini', 'grok', 'antigravity', 'composite', 'opencode_go', 'typesafe']
     const availableGroups = platforms.map((platform, index) => ({
@@ -584,6 +669,43 @@ describe('user KeysView column settings', () => {
 
     beforeEach(() => {
       getAvailableGroups.mockResolvedValue(availableGroups)
+    })
+
+    it('selects the corresponding group when the user picks a supported model', async () => {
+      getHomeModels.mockResolvedValue([
+        { name: 'deepseek-chat', platform: 'deepseek', group_id: 5 },
+        { name: 'private-chat', platform: 'deepseek', group_id: 999 },
+      ])
+      const wrapper = await openCreate()
+      await flushPromises()
+      const picker = wrapper.findComponent('#key-form-model')
+      expect(picker.props('options')).toEqual([{ label: 'deepseek-chat', groupID: 5, value: 'deepseek/deepseek-chat' }])
+      picker.vm.$emit('update:modelValue', 'deepseek/deepseek-chat')
+      await nextTick()
+
+      expect(groupSelect(wrapper).props('modelValue')).toBe(5)
+      expect(wrapper.get<HTMLInputElement>('input[value="domestic"]').element.checked).toBe(true)
+      wrapper.unmount()
+    })
+
+    it('opens creation with the bindable group linked from the homepage', async () => {
+      route.query = { group_id: '5' }
+      const wrapper = await mountView()
+
+      expect(groupSelect(wrapper).props('modelValue')).toBe(5)
+      expect(wrapper.get<HTMLInputElement>('input[value="domestic"]').element.checked).toBe(true)
+      expect(replaceRoute).toHaveBeenCalledWith({ query: {} })
+      expect(wrapper.find('button[aria-label="keys.byok.keyAction"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it('rejects a homepage link for a group the user cannot bind', async () => {
+      route.query = { group_id: '999' }
+      const wrapper = await mountView()
+
+      expect(wrapper.find('#key-form').exists()).toBe(false)
+      expect(showError).toHaveBeenCalledWith('keys.unavailableModelGroup')
+      wrapper.unmount()
     })
 
     it('classifies all configured platforms and retains the complete table filter', async () => {

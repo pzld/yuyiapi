@@ -6,6 +6,7 @@
     >
       <ProfileInfoCard
         :user="user"
+        :hide-balance="appStore.byokOnly"
         :linuxdo-enabled="linuxdoOAuthEnabled"
         :dingtalk-enabled="dingtalkOAuthEnabled"
         :oidc-enabled="oidcOAuthEnabled"

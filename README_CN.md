@@ -28,11 +28,13 @@
 
 ## 项目概述
 
-YuYiAPI 是一个 AI API 网关平台，用于分发和管理 AI 产品订阅的 API 配额。用户通过平台生成的 API Key 调用上游 AI 服务，平台负责鉴权、计费、负载均衡和请求转发。
+YuYiAPI 是一个多模型 API 网关平台。用户使用平台生成的 API Key 调用分组内的模型，平台负责鉴权、额度与订阅计费、负载均衡和请求转发。模型广场、充值和订阅等功能按后台配置开放。
+
+用户也可以在「API 密钥」中为指定 Key 开启自带 Key 接入（BYOK），通过 `/byok/v1` 调用自己配置的厂商模型，由模型厂商直接结算。平台模式默认开启。曾显式启用 BYOK 专用模式的部署，可以将 `gateway.byok_only` 或 Compose 环境变量 `GATEWAY_BYOK_ONLY` 改为 `false` 后重新部署。
 
 ## 核心功能
 
-SaaS 测试环境、验收与回滚步骤见 [上线与验收指南](docs/SAAS_RELEASE_CN.md)。
+平台功能、后台配置和用户接入见 [SaaS 平台完整功能与配置指南](docs/SAAS_PLATFORM_GUIDE_CN.md)。测试环境、验收与回滚步骤见 [上线与验收指南](docs/SAAS_RELEASE_CN.md)。
 
 - **多账号管理** - 支持多种上游账号类型（OAuth、API Key）
 - **API Key 分发** - 为用户生成和管理 API Key

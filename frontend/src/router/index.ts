@@ -166,6 +166,16 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/legal/api-quickstart',
+    name: 'ApiQuickstart',
+    component: () => import('@/views/public/ApiQuickstartView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'API Quickstart',
+      titleKey: 'apiQuickstart.title'
+    }
+  },
+  {
     path: '/legal/:documentId',
     name: 'LegalDocument',
     component: () => import('@/views/public/LegalDocumentView.vue'),
@@ -176,7 +186,13 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/quickstart',
-    redirect: '/legal/api-quickstart'
+    name: 'Quickstart',
+    component: () => import('@/views/public/BYOKQuickstartView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'Quickstart',
+      titleKey: 'byokPublic.guide'
+    }
   },
   {
     path: '/pricing',
@@ -191,6 +207,13 @@ const routes: RouteRecordRaw[] = [
       title: 'Model Plaza',
       titleKey: 'modelPlaza.title'
     }
+  },
+
+  {
+    path: '/enterprise',
+    name: 'Enterprise',
+    component: () => import('@/views/public/EnterpriseView.vue'),
+    meta: { requiresAuth: false, title: 'Enterprise', titleKey: 'enterprise.title' }
   },
 
   // ==================== User Routes ====================
@@ -340,8 +363,7 @@ const routes: RouteRecordRaw[] = [
       requiresAdmin: false,
       title: 'Purchase Subscription',
       titleKey: 'nav.buySubscription',
-      descriptionKey: 'purchase.description',
-      requiresPayment: true
+      descriptionKey: 'purchase.description'
     }
   },
   {
@@ -568,6 +590,12 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/admin/enterprise-inquiries',
+    name: 'AdminEnterpriseInquiries',
+    component: () => import('@/views/admin/EnterpriseInquiriesView.vue'),
+    meta: { requiresAuth: true, requiresAdmin: true, title: 'Enterprise Inquiries', titleKey: 'enterprise.adminTitle' }
+  },
+  {
     path: '/admin/announcements',
     name: 'AdminAnnouncements',
     component: () => import('@/views/admin/AnnouncementsView.vue'),
@@ -767,7 +795,7 @@ const router = createRouter({
     if (savedPosition) {
       return savedPosition
     }
-    if (to.name === 'LegalDocument' && to.hash) {
+    if ((to.name === 'LegalDocument' || to.name === 'ApiQuickstart' || to.name === 'Quickstart') && to.hash) {
       const anchor = document.getElementById(to.hash.slice(1))
       if (anchor) return { el: anchor }
     }
@@ -785,7 +813,7 @@ let authInitialized = false
 const navigationLoading = useNavigationLoadingState()
 // 延迟初始化预加载，传入 router 实例
 let routePrefetch: ReturnType<typeof useRoutePrefetch> | null = null
-const BACKEND_MODE_ALLOWED_PATHS = ['/login', '/key-usage', '/setup', '/payment/result', '/payment/airwallex', '/legal']
+const BACKEND_MODE_ALLOWED_PATHS = ['/login', '/key-usage', '/setup', '/payment/result', '/payment/airwallex', '/legal', '/quickstart']
 const BACKEND_MODE_CALLBACK_PATHS = [
   '/auth/callback',
   '/auth/linuxdo/callback',
@@ -813,6 +841,12 @@ function isBackendModePublicRouteAllowed(path: string, hasPendingAuthSession: bo
   return false
 }
 
+const nonBYOKPages = new Set([
+  '/dashboard', '/key-usage', '/model-plaza', '/batch-image', '/enterprise', '/admin/enterprise-inquiries',
+  '/usage', '/redeem', '/affiliate', '/available-channels', '/monitor',
+  '/settings/mcp', '/oauth/mcp/authorize', '/subscriptions', '/purchase'
+])
+
 router.beforeEach(async (to, _from, next) => {
   // 开始导航加载状态
   navigationLoading.startNavigation()
@@ -827,6 +861,23 @@ router.beforeEach(async (to, _from, next) => {
 
   // Set page title
   const appStore = useAppStore()
+  const path = to.path.replace(/\/+$/, '').toLowerCase()
+  const platformPage = nonBYOKPages.has(path)
+  const guidePage = path === '/quickstart' || path === '/legal/api-quickstart'
+  if ((guidePage || platformPage || path === '/keys' || path === '/home') && !appStore.publicSettingsLoaded) {
+    await appStore.fetchPublicSettings()
+  }
+  if (guidePage) {
+    const guidePath = appStore.byokOnly ? '/quickstart' : '/legal/api-quickstart'
+    if (path !== guidePath) {
+      next({ path: guidePath, hash: to.hash, query: to.query, replace: true })
+      return
+    }
+  }
+  if (appStore.byokOnly && platformPage) {
+    next(authStore.isAuthenticated ? '/keys' : '/home')
+    return
+  }
   const adminSettingsStore = useAdminSettingsStore()
   const customMenuItems = [
     ...(appStore.cachedPublicSettings?.custom_menu_items ?? []),
@@ -895,6 +946,10 @@ router.beforeEach(async (to, _from, next) => {
         return
       }
     }
+    if (path === '/enterprise' && appStore.backendModeEnabled) {
+      next('/login')
+      return
+    }
     // Backend mode: block public pages for unauthenticated users (except login, key-usage, setup)
     if (appStore.backendModeEnabled && !authStore.isAuthenticated) {
       const isAllowed = isBackendModePublicRouteAllowed(to.path, authStore.hasPendingAuthSession)
@@ -939,6 +994,7 @@ router.beforeEach(async (to, _from, next) => {
   // A transient settings failure is unknown state, not a confirmed feature toggle.
   if (
     to.meta.requiresPayment &&
+    !(appStore.byokOnly && to.meta.requiresAdmin) &&
     appStore.publicSettingsLoaded &&
     appStore.cachedPublicSettings?.payment_enabled === false
   ) {

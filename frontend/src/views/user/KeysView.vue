@@ -3,6 +3,7 @@
     <TablePageLayout>
       <template #filters>
         <div class="flex flex-col gap-3">
+          <p v-if="byokOnly" class="text-sm text-gray-600 dark:text-gray-300">{{ t('keys.byok.gettingStarted') }}</p>
           <div class="flex flex-wrap items-center gap-3">
             <SearchInput
               v-model="filterSearch"
@@ -11,6 +12,7 @@
               @search="onFilterChange"
             />
             <Select
+              v-if="!byokOnly"
               :model-value="filterGroupId"
               class="w-40"
               :options="groupFilterOptions"
@@ -23,12 +25,15 @@
               @update:model-value="onStatusFilterChange"
             />
           </div>
+          <button v-if="byokOnly" type="button" class="btn btn-secondary btn-sm self-start" @click="openBYOK()">
+            {{ t('keys.byok.title') }}
+          </button>
           <EndpointPopover
-            v-if="publicSettings?.api_base_url || (publicSettings?.custom_endpoints?.length ?? 0) > 0"
+            v-if="!byokOnly && (publicSettings?.api_base_url || (publicSettings?.custom_endpoints?.length ?? 0) > 0)"
             :api-base-url="publicSettings?.api_base_url || ''"
             :custom-endpoints="publicSettings?.custom_endpoints || []"
           />
-          <div v-if="selectedIds.length" class="flex flex-wrap items-center gap-3 text-sm">
+          <div v-if="!byokOnly && selectedIds.length" class="flex flex-wrap items-center gap-3 text-sm">
             <span class="text-gray-600 dark:text-gray-300">
               {{ t('keys.bulkEdit.selectedCount', { count: selectedIds.length }) }}
             </span>
@@ -101,7 +106,7 @@
           :columns="columns"
           :data="apiKeys"
           :loading="loading"
-          selectable
+          :selectable="!byokOnly"
           row-key="id"
           :selected-keys="selectedIds"
           :selection-label="(key: ApiKey) => t('keys.bulkEdit.selectKey', { name: key.name })"
@@ -403,6 +408,7 @@
             <div class="flex items-center gap-1">
               <!-- Use Key Button -->
               <button
+                v-if="!byokOnly"
                 @click="openUseKeyModal(row)"
                 class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-900/20 dark:hover:text-green-400"
               >
@@ -411,7 +417,7 @@
               </button>
               <!-- Import to CC Switch Button -->
               <button
-                v-if="!publicSettings?.hide_ccs_import_button"
+                v-if="showCcsImport"
                 @click="importToCcswitch(row)"
                 class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
               >
@@ -431,6 +437,14 @@
                 <Icon v-if="row.status === 'active'" name="ban" size="sm" />
                 <Icon v-else name="checkCircle" size="sm" />
                 <span class="text-xs">{{ row.status === 'active' ? t('keys.disable') : t('keys.enable') }}</span>
+              </button>
+              <button v-if="byokOnly" type="button"
+                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-dark-700"
+                :aria-label="t('keys.byok.keyAction', { name: row.name })"
+                @click="openBYOK(row)"
+              >
+                <Icon name="terminal" size="sm" />
+                <span class="text-xs">BYOK</span>
               </button>
               <!-- Edit Button -->
               <button
@@ -494,7 +508,20 @@
           />
         </div>
 
-        <fieldset v-if="!showEditModal" data-tour="key-form-provider">
+        <div v-if="!byokOnly && showCreateModal && createModelOptions.length">
+          <label class="input-label" for="key-form-model">{{ t('keys.chooseModelGroup') }}</label>
+          <Select
+            id="key-form-model"
+            :aria-label="t('keys.chooseModelGroup')"
+            :model-value="selectedCreateModel"
+            :options="createModelOptions"
+            :placeholder="t('keys.chooseModelGroup')"
+            searchable
+            @update:model-value="applyCreateModel"
+          />
+        </div>
+
+        <fieldset v-if="!byokOnly && !showEditModal" data-tour="key-form-provider">
           <legend class="input-label">{{ t('keys.providerLabel') }}</legend>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <label
@@ -542,7 +569,7 @@
           </p>
         </fieldset>
 
-        <div>
+        <div v-if="!byokOnly">
           <label class="input-label" for="key-form-group">{{ t('keys.groupLabel') }}</label>
           <Select
             :key="showEditModal ? 'edit' : createProvider"
@@ -678,7 +705,7 @@
         </div>
 
         <!-- Quota Limit Section -->
-        <div class="space-y-3">
+        <div v-if="!byokOnly" class="space-y-3">
           <label class="input-label">{{ t('keys.quotaLimit') }}</label>
           <!-- Switch commented out - always show input, 0 = unlimited
           <div class="flex items-center justify-between">
@@ -744,7 +771,7 @@
         </div>
 
         <!-- Rate Limit Section -->
-        <div class="space-y-3">
+        <div v-if="!byokOnly" class="space-y-3">
           <div class="flex items-center justify-between">
             <label class="input-label mb-0">{{ t('keys.rateLimitSection') }}</label>
             <button
@@ -1204,12 +1231,29 @@
         </div>
       </div>
     </Teleport>
+    <BYOKDialog
+      :show="showBYOK"
+      :api-key="byokKey"
+      :api-base-url="publicSettings?.api_base_url || ''"
+      :show-ccs-import="showCcsImport"
+      @close="showBYOK = false"
+      @import-ccs="openBYOKCcsImport"
+    />
+    <BYOKCcSwitchDialog
+      v-if="byokCcsKey && showCcsImport"
+      :api-key="byokCcsKey"
+      :api-base-url="publicSettings?.api_base_url || ''"
+      :site-name="ccsProviderName"
+      @close="byokCcsKey = null"
+      @configure="configureBYOKForCcs"
+    />
   </AppLayout>
 </template>
 
 <script setup lang="ts">
-	import { ref, reactive, computed, watch, onMounted, onUnmounted, type ComponentPublicInstance } from 'vue'
+	import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted, type ComponentPublicInstance } from 'vue'
 	import { useI18n } from 'vue-i18n'
+	import { useRoute, useRouter } from 'vue-router'
 	import { useAppStore } from '@/stores/app'
 	import { useOnboardingStore } from '@/stores/onboarding'
 	import { useClipboard } from '@/composables/useClipboard'
@@ -1217,6 +1261,9 @@ import { getPersistedPageSize } from '@/composables/usePersistedPageSize'
 
 const { t } = useI18n()
 import { keysAPI, authAPI, usageAPI, userGroupsAPI } from '@/api'
+import { modelPlazaAPI, type HomeModel } from '@/api/modelPlaza'
+import BYOKDialog from '@/components/keys/BYOKDialog.vue'
+import BYOKCcSwitchDialog from '@/components/keys/BYOKCcSwitchDialog.vue'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import TablePageLayout from '@/components/layout/TablePageLayout.vue'
 import BulkEditKeysModal from '@/components/keys/BulkEditKeysModal.vue'
@@ -1267,11 +1314,15 @@ interface GroupOption {
   platform: GroupPlatform
 }
 
+const route = useRoute()
+const router = useRouter()
 const appStore = useAppStore()
 const onboardingStore = useOnboardingStore()
 const { copyToClipboard: clipboardCopy } = useClipboard()
 
-const allColumns = computed<Column[]>(() => [
+const byokOnly = computed(() => appStore.byokOnly || publicSettings.value?.byok_only === true)
+const platformColumns = new Set(['group', 'current_concurrency', 'usage', 'rate_limit'])
+const allColumns = computed<Column[]>(() => ([
   { key: 'name', label: t('common.name'), sortable: true },
   { key: 'id', label: t('keys.id'), sortable: true },
   { key: 'key', label: t('keys.apiKey'), sortable: false },
@@ -1285,7 +1336,7 @@ const allColumns = computed<Column[]>(() => [
   { key: 'last_used_ip', label: t('keys.lastUsedIP'), sortable: false },
   { key: 'created_at', label: t('keys.created'), sortable: true },
   { key: 'actions', label: t('common.actions'), sortable: false }
-])
+] satisfies Column[]).filter(col => !byokOnly.value || !platformColumns.has(col.key)))
 
 const ALWAYS_VISIBLE_COLUMNS = new Set(['name', 'actions'])
 const DEFAULT_HIDDEN_COLUMNS = ['id', 'rate_limit', 'last_used_at', 'last_used_ip']
@@ -1406,6 +1457,13 @@ const filterSearch = ref('')
 const filterStatus = ref('')
 const filterGroupId = ref<string | number>('')
 
+const showBYOK = ref(false)
+const byokKey = ref<ApiKey | null>(null)
+function openBYOK(key: ApiKey | null = null) {
+  byokKey.value = key
+  showBYOK.value = true
+}
+
 const showCreateModal = ref(false)
 const showEditModal = ref(false)
 const showDeleteDialog = ref(false)
@@ -1413,12 +1471,15 @@ const showResetQuotaDialog = ref(false)
 const showResetRateLimitDialog = ref(false)
 const showUseKeyModal = ref(false)
 const showCcsClientSelect = ref(false)
+const byokCcsKey = ref<ApiKey | null>(null)
 const showColumnDropdown = ref(false)
 const pendingCcsRow = ref<ApiKey | null>(null)
 const selectedKey = ref<ApiKey | null>(null)
 const copiedKeyId = ref<number | null>(null)
 const groupSelectorKeyId = ref<number | null>(null)
 const publicSettings = ref<PublicSettings | null>(null)
+const showCcsImport = computed(() => !!publicSettings.value && !publicSettings.value.hide_ccs_import_button)
+const ccsProviderName = computed(() => publicSettings.value?.site_name?.trim() || 'YuYiAPI')
 const dropdownRef = ref<HTMLElement | null>(null)
 const columnDropdownRef = ref<HTMLElement | null>(null)
 const dropdownPosition = ref<{ top?: number; bottom?: number; left: number } | null>(null)
@@ -1549,6 +1610,41 @@ const formGroupOptions = computed(() => showEditModal.value
   : groupOptions.value.filter((group) => getKeyGroupProvider(group.platform) === createProvider.value)
 )
 
+const createModels = ref<HomeModel[]>([])
+const selectedCreateModel = ref<string | null>(null)
+const createModelOptions = computed(() => createModels.value
+  .filter(model => groups.value.some(group => group.id === model.group_id))
+  .map(model => ({ value: model.platform + '/' + model.name, label: model.name, groupID: model.group_id })))
+
+function applyCreateModel(value: unknown) {
+  const model = createModelOptions.value.find(item => item.value === value)
+  const group = groups.value.find(item => item.id === model?.groupID)
+  if (!group || !model) return
+  selectCreateProvider(getKeyGroupProvider(group.platform))
+  formData.value.group_id = group.id
+  selectedCreateModel.value = model.value
+}
+
+watch([showCreateModal, byokOnly], async ([open, legacyMode], _, onCleanup) => {
+  createModels.value = []
+  selectedCreateModel.value = null
+  if (!open || legacyMode) return
+  const controller = new AbortController()
+  onCleanup(() => controller.abort())
+  try {
+    const models = await modelPlazaAPI.getHomeModels({ signal: controller.signal })
+    if (!controller.signal.aborted) createModels.value = models
+  } catch {
+    // The regular group picker remains available when the catalog cannot load.
+  }
+})
+
+watch(() => formData.value.group_id, (groupID) => {
+  if (createModelOptions.value.find(item => item.value === selectedCreateModel.value)?.groupID !== groupID) {
+    selectedCreateModel.value = null
+  }
+})
+
 const selectCreateProvider = (provider: KeyGroupProvider) => {
   if (createProvider.value === provider) return
   createProvider.value = provider
@@ -1625,8 +1721,8 @@ const loadApiKeys = async () => {
     pagination.value.pages = response.pages
 
     // 用量统计要聚合 30 天的 usage_logs，可能比列表慢很多：不阻塞表格渲染，单独加载
-    usageLoading.value = response.items.length > 0
-    if (response.items.length > 0) {
+    usageLoading.value = !byokOnly.value && response.items.length > 0
+    if (usageLoading.value) {
       void loadUsageStats(response.items.map((k) => k.id), signal)
     }
   } catch (error) {
@@ -1657,13 +1753,35 @@ const loadUsageStats = async (keyIds: number[], signal: AbortSignal) => {
   }
 }
 
+const groupsLoaded = ref(false)
+
 const loadGroups = async () => {
   try {
     groups.value = await userGroupsAPI.getAvailable()
+    groupsLoaded.value = true
   } catch (error) {
     console.error('Failed to load groups:', error)
   }
 }
+
+watch([groupsLoaded, () => route.query.group_id], async ([loaded, groupID]) => {
+  if (!loaded || typeof groupID !== 'string' || !/^[1-9]\d*$/.test(groupID)) return
+  const group = groups.value.find(item => String(item.id) === groupID)
+  if (!group) {
+    appStore.showError(t('keys.unavailableModelGroup'))
+  } else {
+    showCreateModal.value = true
+    // Let the normal open handler set its defaults before applying the selected group.
+    await nextTick()
+    selectCreateProvider(getKeyGroupProvider(group.platform))
+    formData.value.group_id = group.id
+  }
+  if (route.query.group_id === groupID) {
+    const query = { ...route.query }
+    delete query.group_id
+    void router.replace({ query })
+  }
+})
 
 const loadUserGroupRates = async () => {
   try {
@@ -1818,7 +1936,7 @@ const confirmDelete = (key: ApiKey) => {
 
 const handleSubmit = async () => {
   // Validate group_id is required
-  if (formData.value.group_id === null) {
+  if (!byokOnly.value && formData.value.group_id === null) {
     appStore.showError(t('keys.groupRequired'))
     return
   }
@@ -1884,6 +2002,13 @@ const handleSubmit = async () => {
         rate_limit_1d: rateLimitData.rate_limit_1d,
         rate_limit_7d: rateLimitData.rate_limit_7d,
       }
+      if (byokOnly.value) {
+        delete updates.group_id
+        delete updates.quota
+        delete updates.rate_limit_5h
+        delete updates.rate_limit_1d
+        delete updates.rate_limit_7d
+      }
       if (shouldSubmitEditStatus(selectedKey.value, formData.value.status)) {
         updates.status = formData.value.status
       }
@@ -1891,7 +2016,7 @@ const handleSubmit = async () => {
       appStore.showSuccess(t('keys.keyUpdatedSuccess'))
     } else {
       const customKey = formData.value.use_custom_key ? formData.value.custom_key : undefined
-      await keysAPI.create(
+      const createdKey = await keysAPI.create(
         formData.value.name,
         formData.value.group_id,
         customKey,
@@ -1902,6 +2027,7 @@ const handleSubmit = async () => {
         rateLimitData
       )
       appStore.showSuccess(t('keys.keyCreatedSuccess'))
+      if (byokOnly.value) openBYOK(createdKey)
       // Only advance tour if active, on submit step, and creation succeeded
       if (onboardingStore.isCurrentStep('[data-tour="key-form-submit"]')) {
         onboardingStore.nextStep(500)
@@ -2029,6 +2155,11 @@ const resetRateLimitUsage = async () => {
 }
 
 const importToCcswitch = (row: ApiKey) => {
+  if (byokOnly.value) {
+    byokCcsKey.value = row
+    return
+  }
+
   const platform = row.group?.platform || 'anthropic'
 
   // For antigravity platform, show client selection dialog
@@ -2042,17 +2173,26 @@ const importToCcswitch = (row: ApiKey) => {
   executeCcsImport(row, platform === 'gemini' ? 'gemini' : 'claude')
 }
 
+function configureBYOKForCcs() {
+  openBYOK(byokCcsKey.value)
+  byokCcsKey.value = null
+}
+
+function openBYOKCcsImport() {
+  byokCcsKey.value = byokKey.value
+  showBYOK.value = false
+}
+
 const executeCcsImport = (row: ApiKey, clientType: CcSwitchClientType) => {
   const baseUrl = publicSettings.value?.api_base_url || window.location.origin
   const platform = row.group?.platform || 'anthropic'
 
   const usageScript = CC_SWITCH_USAGE_SCRIPT
-  const providerName = (publicSettings.value?.site_name || 'YuYiAPI').trim() || 'YuYiAPI'
   const deeplink = buildCcSwitchImportDeeplink({
     baseUrl,
     platform,
     clientType,
-    providerName,
+    providerName: ccsProviderName.value,
     apiKey: row.key,
     usageScript
   })
@@ -2100,9 +2240,11 @@ function formatResetTime(resetAt: string | null): string {
 onMounted(() => {
   loadSavedColumns()
   loadApiKeys()
-  loadGroups()
-  loadUserGroupRates()
-  loadPublicSettings()
+  void loadPublicSettings().then(() => {
+    if (byokOnly.value) return
+    void loadGroups()
+    void loadUserGroupRates()
+  })
   document.addEventListener('click', closeGroupSelector)
   resetTimer = setInterval(() => { now.value = new Date() }, 60000)
 })

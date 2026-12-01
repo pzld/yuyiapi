@@ -1,3 +1,4 @@
+import { buildBYOKBaseURL } from '@/api/url'
 import type { GroupPlatform } from '@/types'
 import { buildCodexApiKeyAuthConfig } from '@/utils/codexAuthConfig'
 
@@ -5,6 +6,7 @@ export const OPENAI_CC_SWITCH_CODEX_MODEL = 'gpt-6.1-sol'
 export const GROK_CC_SWITCH_MODEL = 'grok-4.5'
 
 export type CcSwitchClientType = 'claude' | 'gemini'
+export type BYOKCcSwitchClientType = 'claude' | 'codex'
 
 export interface CcSwitchImportConfig {
   app: string
@@ -19,6 +21,32 @@ export interface CcSwitchImportDeeplinkInput {
   providerName: string
   apiKey: string
   usageScript: string
+}
+
+export function buildBYOKCcSwitchImportDeeplink(input: {
+  baseUrl: string
+  providerName: string
+  apiKey: string
+  model: string
+  clientType: BYOKCcSwitchClientType
+}): string {
+  const params = new URLSearchParams({
+    resource: 'provider',
+    app: input.clientType,
+    name: `${input.providerName} · ${input.model}`,
+    endpoint: buildBYOKBaseURL(input.baseUrl),
+    apiKey: input.apiKey,
+    apiFormat: 'openai_chat',
+    model: input.model
+  })
+
+  if (input.clientType === 'claude') {
+    params.set('haikuModel', input.model)
+    params.set('sonnetModel', input.model)
+    params.set('opusModel', input.model)
+  }
+
+  return `ccswitch://v1/import?${params.toString()}`
 }
 
 /**

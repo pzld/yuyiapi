@@ -26,6 +26,7 @@ function updateDocumentTitle() {
   ]
   document.title = resolveRouteDocumentTitle(route, appStore.siteName, customMenuItems, {
     billingMode: resolveSiteBillingMode(appStore.cachedPublicSettings),
+    manualRecharge: appStore.cachedPublicSettings?.payment_enabled === false,
   })
 }
 

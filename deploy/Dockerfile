@@ -30,6 +30,7 @@ RUN pnpm install --frozen-lockfile
 
 # Copy frontend source and bundled guides.
 COPY frontend/ ./
+COPY backend/internal/service/yuyiPricingCatalog.json /app/backend/internal/service/
 COPY docs/PAYMENT.md docs/PAYMENT_CN.md /app/docs/
 COPY docs/legal/api-quickstart.*.md /app/docs/legal/
 RUN pnpm run build

@@ -37,6 +37,15 @@ func NewAPIKeyAuthMiddleware(apiKeyService *service.APIKeyService, subscriptionS
 // usage 允许过期/配额耗尽的 Key 查询自身用量，billing 用于读取当前 Key 的倍率配置，
 // 异步生图查询允许已耗尽额度的 Key 拉取自身任务结果。
 func apiKeyAuthWithSubscription(apiKeyService *service.APIKeyService, subscriptionService *service.SubscriptionService, cfg *config.Config) gin.HandlerFunc {
+	return apiKeyAuth(apiKeyService, subscriptionService, cfg, false)
+}
+
+// APIKeyAuthForBYOK authenticates the caller without consulting platform funds.
+func APIKeyAuthForBYOK(apiKeyService *service.APIKeyService, cfg *config.Config) gin.HandlerFunc {
+	return apiKeyAuth(apiKeyService, nil, cfg, true)
+}
+
+func apiKeyAuth(apiKeyService *service.APIKeyService, subscriptionService *service.SubscriptionService, cfg *config.Config, byok bool) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		// ── 1. 提取 API Key ──────────────────────────────────────────
 		if rejectInvalidAuthAbuse(c, apiKeyService) {
@@ -183,17 +192,11 @@ func apiKeyAuthWithSubscription(apiKeyService *service.APIKeyService, subscripti
 
 		// ── 4. SimpleMode → early return ─────────────────────────────
 
-		if cfg.RunMode == config.RunModeSimple {
-			c.Set(string(ContextKeyAPIKey), apiKey)
-			c.Set(string(ContextKeyUser), AuthSubject{
-				UserID:      apiKey.User.ID,
-				Concurrency: apiKey.User.Concurrency,
-			})
-			c.Set(string(ContextKeyUserRole), apiKey.User.Role)
-			setGroupContext(c, apiKey.Group)
-			if !billingInfoRequest {
-				_ = apiKeyService.TouchLastUsed(c.Request.Context(), apiKey.ID)
-			}
+		if byok && rejectExpiredOrExhaustedAPIKey(c, apiKey) {
+			return
+		}
+		if byok || cfg.RunMode == config.RunModeSimple {
+			setAuthenticatedAPIKey(c, apiKeyService, apiKey, !billingInfoRequest)
 			c.Next()
 			return
 		}
@@ -224,23 +227,7 @@ func apiKeyAuthWithSubscription(apiKeyService *service.APIKeyService, subscripti
 		// ── 6. 计费执行（skipBilling 时整块跳过） ────────────────────
 
 		if !skipBilling {
-			// Key 状态检查
-			switch apiKey.Status {
-			case service.StatusAPIKeyQuotaExhausted:
-				abortWithAPIKeyQuotaError(c)
-				return
-			case service.StatusAPIKeyExpired:
-				AbortWithError(c, 403, "API_KEY_EXPIRED", "API key 已过期")
-				return
-			}
-
-			// 运行时过期/配额检查（即使状态是 active，也要检查时间和用量）
-			if apiKey.IsExpired() {
-				AbortWithError(c, 403, "API_KEY_EXPIRED", "API key 已过期")
-				return
-			}
-			if apiKey.IsQuotaExhausted() {
-				abortWithAPIKeyQuotaError(c)
+			if rejectExpiredOrExhaustedAPIKey(c, apiKey) {
 				return
 			}
 
@@ -282,19 +269,38 @@ func apiKeyAuthWithSubscription(apiKeyService *service.APIKeyService, subscripti
 		if subscription != nil {
 			c.Set(string(ContextKeySubscription), subscription)
 		}
-		c.Set(string(ContextKeyAPIKey), apiKey)
-		c.Set(string(ContextKeyUser), AuthSubject{
-			UserID:      apiKey.User.ID,
-			Concurrency: apiKey.User.Concurrency,
-		})
-		c.Set(string(ContextKeyUserRole), apiKey.User.Role)
-		setGroupContext(c, apiKey.Group)
-		if !billingInfoRequest {
-			_ = apiKeyService.TouchLastUsed(c.Request.Context(), apiKey.ID)
-		}
-
+		setAuthenticatedAPIKey(c, apiKeyService, apiKey, !billingInfoRequest)
 		c.Next()
 	}
+}
+
+func setAuthenticatedAPIKey(c *gin.Context, apiKeyService *service.APIKeyService, apiKey *service.APIKey, touchLastUsed bool) {
+	c.Set(string(ContextKeyAPIKey), apiKey)
+	c.Set(string(ContextKeyUser), AuthSubject{
+		UserID:      apiKey.User.ID,
+		Concurrency: apiKey.User.Concurrency,
+	})
+	c.Set(string(ContextKeyUserRole), apiKey.User.Role)
+	setGroupContext(c, apiKey.Group)
+	if touchLastUsed {
+		_ = apiKeyService.TouchLastUsed(c.Request.Context(), apiKey.ID)
+	}
+}
+
+func rejectExpiredOrExhaustedAPIKey(c *gin.Context, apiKey *service.APIKey) bool {
+	if apiKey.Status == service.StatusAPIKeyQuotaExhausted {
+		abortWithAPIKeyQuotaError(c)
+		return true
+	}
+	if apiKey.Status == service.StatusAPIKeyExpired || apiKey.IsExpired() {
+		AbortWithError(c, http.StatusForbidden, "API_KEY_EXPIRED", "API key 已过期")
+		return true
+	}
+	if apiKey.IsQuotaExhausted() {
+		abortWithAPIKeyQuotaError(c)
+		return true
+	}
+	return false
 }
 
 func apiKeyHeadersTooLarge(c *gin.Context) bool {

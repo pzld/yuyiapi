@@ -65,6 +65,16 @@ func RegisterGatewayRoutes(
 	// 合成路由改写之前，白名单的拒绝响应保持不变。
 	rejectConflictingFields := middleware.RejectConflictingRequestFields()
 
+	if cfg.Gateway.BYOKOnly && h.BYOK != nil {
+		byok := r.Group("/byok/v1", textBodyLimit, clientRequestID, middleware.APIKeyAuthForBYOK(apiKeyService, cfg))
+		byok.GET("/models", h.BYOK.Models)
+		byok.POST("/chat/completions", rejectConflictingFields, h.BYOK.ChatCompletions)
+	}
+
+	if cfg.Gateway.BYOKOnly {
+		return
+	}
+
 	isOpenAIResponsesCompatibleGatewayPlatform := func(c *gin.Context) bool {
 		// openai、grok 与多协议 API Key 供应商经 OpenAI 网关转发（平台清单）。
 		return domain.UsesOpenAIGateway(getGroupPlatform(c))

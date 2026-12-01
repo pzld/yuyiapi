@@ -705,6 +705,8 @@ export default {
           descriptionPlaceholder: 'e.g., Supports OpenAI format requests',
           add: 'Add Endpoint',
         },
+        supportQQGroupUrl: 'QQ Group Invite Link',
+        supportQQGroupUrlHint: 'Paste the qm.qq.com invite link from QQ to show it in the console support menu.',
         contactInfo: 'Contact Info',
         contactInfoPlaceholder: 'e.g., QQ: 123456789',
         contactInfoHint: 'Customer support contact info, displayed on redeem page, profile, etc.',
@@ -724,8 +726,8 @@ export default {
         homeContentIframeWarning: '⚠️ iframe mode note: Some websites have X-Frame-Options or CSP security policies that prevent embedding in iframes. If the page appears blank or shows an error, please verify the target website allows embedding, or consider using HTML mode to build your own content.',
         compactHome: 'Compact Home Page',
         compactHomeHint: 'Show a restrained site identity page when no custom home page content is set.',
-        hideCcsImportButton: 'Hide CCS Import Button',
-        hideCcsImportButtonHint: 'When enabled, the "Import to CCS" button will be hidden on the API Keys page'
+        ccsImportButton: 'Show CC Switch Import Button',
+        ccsImportButtonHint: 'Allow users to import configurations to CC Switch from the API Keys page.'
       },
       purchase: {
         title: 'Recharge / Subscription Page',

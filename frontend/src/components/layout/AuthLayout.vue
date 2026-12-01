@@ -1,77 +1,47 @@
 <template>
-  <div class="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
-    <!-- Background -->
-    <div
-      class="absolute inset-0 bg-gradient-to-br from-gray-50 via-primary-50/30 to-gray-100 dark:from-dark-950 dark:via-dark-900 dark:to-dark-950"
-    ></div>
-
-    <!-- Decorative Elements -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <!-- Gradient Orbs -->
-      <div
-        class="absolute -right-40 -top-40 h-80 w-80 rounded-full bg-primary-400/20 blur-3xl"
-      ></div>
-      <div
-        class="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-primary-500/15 blur-3xl"
-      ></div>
-      <div
-        class="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/10 blur-3xl"
-      ></div>
-
-      <!-- Grid Pattern -->
-      <div
-        class="absolute inset-0 bg-[linear-gradient(rgba(20,184,166,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(20,184,166,0.03)_1px,transparent_1px)] bg-[size:64px_64px]"
-      ></div>
-    </div>
-
-    <!-- Content Container -->
-    <div class="relative z-10 w-full max-w-md">
-      <!-- Logo/Brand -->
-      <div class="mb-8 text-center">
-        <!-- Custom Logo or Default Logo -->
-        <template v-if="settingsLoaded">
-          <div
-            class="mb-4 inline-flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl shadow-lg shadow-primary-500/30"
-          >
-            <img :src="siteLogo || '/brand/yuyiapi-icon.png'" alt="Logo" class="h-full w-full object-contain" />
-          </div>
-          <h1 class="text-gradient mb-2 text-3xl font-bold">
-            {{ siteName }}
-          </h1>
-          <p class="text-sm text-gray-500 dark:text-dark-400">
-            {{ siteSubtitle }}
-          </p>
-        </template>
+  <div class="auth-shell">
+    <aside class="auth-brand" :aria-label="siteName">
+      <div v-if="settingsLoaded" class="auth-identity">
+        <img v-if="showBrandWordmark" class="auth-wordmark" src="/brand/yuyiapi-wordmark.png" :alt="siteName" width="216" height="72" />
+        <div v-else class="flex items-center gap-3">
+          <img :src="siteLogo || '/brand/yuyiapi-icon.png'" alt="" width="40" height="40" class="shrink-0 rounded-control" />
+          <span class="text-xl font-semibold">{{ siteName }}</span>
+        </div>
+        <p class="auth-description">{{ siteSubtitle }}</p>
       </div>
-
-      <!-- Card Container -->
-      <div class="card-glass rounded-2xl p-8 shadow-glass">
-        <slot />
+    </aside>
+    <main class="auth-workspace">
+      <div class="w-full max-w-md">
+        <div class="auth-form card">
+          <slot />
+        </div>
+        <div v-if="$slots.footer" class="mt-5 text-center text-sm">
+          <slot name="footer" />
+        </div>
+        <div class="mt-7 text-center text-xs text-ui-muted">
+          &copy; {{ currentYear }} {{ siteName }}
+        </div>
       </div>
-
-      <!-- Footer Links -->
-      <div class="mt-6 text-center text-sm">
-        <slot name="footer" />
-      </div>
-
-      <!-- Copyright -->
-      <div class="mt-8 text-center text-xs text-gray-400 dark:text-dark-500">
-        &copy; {{ currentYear }} {{ siteName }}. All rights reserved.
-      </div>
-    </div>
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores'
 import { sanitizeUrl } from '@/utils/url'
 
 const appStore = useAppStore()
+const { t } = useI18n()
 
 const siteName = computed(() => appStore.siteName || 'YuYiAPI')
 const siteLogo = computed(() => sanitizeUrl(appStore.siteLogo || '', { allowRelative: true, allowDataUrl: true }))
-const siteSubtitle = computed(() => appStore.cachedPublicSettings?.site_subtitle || 'Subscription to API Conversion Platform')
+const showBrandWordmark = computed(() => siteName.value === 'YuYiAPI' && !siteLogo.value)
+const siteSubtitle = computed(() => {
+  const subtitle = appStore.cachedPublicSettings?.site_subtitle?.trim()
+  return subtitle && subtitle !== 'Subscription to API Conversion Platform' ? subtitle : t('home.heroDescription')
+})
 const settingsLoaded = computed(() => appStore.publicSettingsLoaded)
 
 const currentYear = computed(() => new Date().getFullYear())
@@ -82,7 +52,72 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.text-gradient {
-  @apply bg-gradient-to-r from-primary-600 to-primary-500 bg-clip-text text-transparent;
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  min-height: 100vh;
+  background: rgb(var(--ui-canvas));
+  color: rgb(var(--ui-foreground));
+}
+
+.auth-brand {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 79%, rgb(var(--ui-code-signal) / .16), transparent 57%),
+    radial-gradient(ellipse at 82% 15%, rgb(var(--ui-code-glow) / .33), transparent 62%),
+    rgb(var(--ui-code-depth));
+  color: rgb(var(--ui-code-text));
+}
+
+.auth-brand::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(ellipse at 28% 70%, transparent 0 30px, rgb(var(--ui-code-accent) / .14) 31px 32px, transparent 33px 55px);
+  mask-image: linear-gradient(155deg, transparent 18%, #000);
+  content: '';
+}
+
+.auth-identity {
+  width: min(100%, 24rem);
+  overflow-wrap: anywhere;
+}
+
+.auth-wordmark {
+  width: min(100%, 15rem);
+  height: auto;
+}
+
+.auth-description {
+  margin-top: 1rem;
+  color: rgb(var(--ui-code-muted));
+  line-height: 1.75;
+}
+
+.auth-workspace {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.auth-form {
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+@media (max-width: 49rem) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-identity { width: min(100%, 28rem); }
+  .auth-wordmark { width: min(100%, 10rem); }
+  .auth-description { display: none; }
 }
 </style>

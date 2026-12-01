@@ -29,6 +29,11 @@ export function buildApiUrl(path: string): string {
   return `${base}${suffix}`
 }
 
+export function buildBYOKBaseURL(configuredBaseURL?: string): string {
+  const base = configuredBaseURL?.trim().replace(/\/+$/, '').replace(/\/(?:byok\/)?v1$/, '')
+  return base ? `${base}/byok/v1` : buildGatewayUrl('/byok/v1')
+}
+
 export function buildGatewayUrl(path: string): string {
   const suffix = normalizePath(path)
   try {

@@ -237,6 +237,7 @@ export interface PublicSettings {
   site_subtitle: string
   api_base_url: string
   contact_info: string
+  support_qq_group_url?: string
   doc_url: string
   home_content: string
   compact_home_enabled: boolean
@@ -257,6 +258,8 @@ export interface PublicSettings {
   oidc_oauth_provider_name: string
   github_oauth_enabled: boolean
   google_oauth_enabled: boolean
+  byok_only?: boolean
+  byok_providers?: { id: string; name: string }[]
   backend_mode_enabled: boolean
   version: string
   // 服务器全局时区（IANA 名称与当前 UTC 偏移），高峰时段等服务端本地时间窗口的展示标注用；

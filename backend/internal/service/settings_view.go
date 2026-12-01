@@ -154,6 +154,7 @@ type SystemSettings struct {
 	SiteSubtitle                string
 	APIBaseURL                  string
 	ContactInfo                 string
+	SupportQQGroupURL           string
 	DocURL                      string
 	HomeContent                 string
 	CompactHomeEnabled          bool
@@ -327,6 +328,8 @@ type DefaultSubscriptionSetting struct {
 }
 
 type PublicSettings struct {
+	BYOKOnly                            bool
+	BYOKProviders                       []BYOKProvider
 	RegistrationEnabled                 bool
 	EmailVerifyEnabled                  bool
 	ForceEmailOnThirdPartySignup        bool
@@ -356,6 +359,7 @@ type PublicSettings struct {
 	SiteSubtitle                        string
 	APIBaseURL                          string
 	ContactInfo                         string
+	SupportQQGroupURL                   string
 	DocURL                              string
 	HomeContent                         string
 	CompactHomeEnabled                  bool

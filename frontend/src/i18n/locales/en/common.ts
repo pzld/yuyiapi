@@ -66,6 +66,8 @@ export default {
     copyFailed: 'Failed to copy',
     verifying: 'Verifying...',
     processing: 'Processing...',
+    qqSupport: 'QQ Support',
+    joinQQGroup: 'Join QQ Group',
     contactSupport: 'Contact Support',
     add: 'Add',
     invalidEmail: 'Please enter a valid email address',

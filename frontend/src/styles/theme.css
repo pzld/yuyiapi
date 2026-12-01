@@ -1,0 +1,94 @@
+:root {
+  /* RGB 通道以空格分隔，供 CSS 和 Tailwind 透明度修饰共用。 */
+  --theme-primary-50: 244 245 255;
+  --theme-primary-100: 234 237 255;
+  --theme-primary-200: 214 220 255;
+  --theme-primary-300: 174 186 255;
+  --theme-primary-400: 135 150 255;
+  --theme-primary-500: 100 116 248;
+  --theme-primary-600: 76 91 224;
+  --theme-primary-700: 59 73 190;
+  --theme-primary-800: 46 56 145;
+  --theme-primary-900: 34 43 111;
+  --theme-primary-950: 20 24 67;
+
+  --theme-slate-50: 248 249 253;
+  --theme-slate-100: 239 242 249;
+  --theme-slate-200: 224 230 241;
+  --theme-slate-300: 199 208 225;
+  --theme-slate-400: 150 163 186;
+  --theme-slate-500: 101 116 140;
+  --theme-slate-600: 74 87 112;
+  --theme-slate-700: 58 70 98;
+  --theme-slate-800: 39 48 73;
+  --theme-slate-900: 24 31 52;
+  --theme-slate-950: 12 17 31;
+  --theme-white: 255 255 255;
+
+  /* 页面和通用组件使用按用途命名的变量。 */
+  --ui-canvas: var(--theme-slate-50);
+  --ui-surface: var(--theme-white);
+  --ui-raised: var(--theme-white);
+  --ui-hover: var(--theme-slate-100);
+  --ui-foreground: var(--theme-slate-900);
+  --ui-muted: var(--theme-slate-600);
+  --ui-placeholder: var(--theme-slate-500);
+  --ui-border: var(--theme-slate-200);
+  --ui-border-strong: var(--theme-slate-300);
+  --ui-link: var(--theme-primary-700);
+  --ui-focus: var(--theme-primary-600);
+  --ui-action: var(--theme-primary-700);
+  --ui-action-hover: var(--theme-primary-800);
+  --ui-on-action: var(--theme-white);
+  --ui-logo-tile: var(--theme-white);
+  --ui-nav: 248 249 254;
+  --ui-field: var(--ui-surface);
+  --ui-table-header: 243 246 252;
+  --ui-selected: var(--theme-primary-100);
+  --ui-scrim: 10 15 30;
+  --ui-shadow-dialog: 0 24px 80px rgb(var(--ui-scrim) / .28);
+
+  /* 代码块在两种模式下都使用深色。 */
+  --ui-code-bg: var(--theme-slate-950);
+  --ui-code-depth: 7 10 24;
+  --ui-code-glow: 102 113 243;
+  --ui-code-signal: 97 221 238;
+  --ui-code-text: var(--theme-slate-100);
+  --ui-code-muted: var(--theme-slate-300);
+  --ui-code-border: var(--theme-slate-700);
+  --ui-code-accent: var(--theme-primary-300);
+
+  --ui-radius-control: 0.625rem;
+  --ui-radius-panel: 0.875rem;
+  --ui-shadow-panel: 0 1px 2px rgb(var(--theme-slate-950) / 0.05);
+  --ui-shadow-panel-hover: 0 8px 24px rgb(var(--theme-slate-950) / 0.09);
+  --ui-brand-glow-opacity: 0.14;
+  --ui-brand-glow: rgb(var(--theme-primary-400) / var(--ui-brand-glow-opacity));
+  --ui-mesh-gradient:
+    radial-gradient(ellipse at 92% 6%, var(--ui-brand-glow), transparent 55%),
+    radial-gradient(ellipse at 0% 55%, rgb(var(--theme-primary-500) / 0.035), transparent 55%);
+}
+
+:root.dark {
+  --ui-canvas: 13 17 31;
+  --ui-surface: 21 27 45;
+  --ui-nav: 17 22 39;
+  --ui-field: 18 24 42;
+  --ui-table-header: 28 35 57;
+  --ui-selected: 40 48 92;
+  --ui-raised: var(--theme-slate-900);
+  --ui-hover: var(--theme-slate-800);
+  --ui-foreground: var(--theme-slate-100);
+  --ui-muted: var(--theme-slate-400);
+  --ui-placeholder: var(--theme-slate-400);
+  --ui-border: var(--theme-slate-800);
+  --ui-border-strong: var(--theme-slate-600);
+  --ui-link: var(--theme-primary-300);
+  --ui-focus: var(--theme-primary-400);
+  --ui-action: var(--theme-primary-300);
+  --ui-action-hover: var(--theme-primary-200);
+  --ui-on-action: var(--theme-slate-950);
+  --ui-logo-tile: var(--theme-slate-200);
+  --ui-code-bg: var(--theme-slate-950);
+  --ui-brand-glow-opacity: 0.105;
+}

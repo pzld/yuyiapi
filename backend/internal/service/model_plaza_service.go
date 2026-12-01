@@ -72,6 +72,9 @@ type ModelPlazaService struct {
 	pricingService *PricingService
 	billingService *BillingService
 	resolver       *ModelPricingResolver
+	accountRepo    AccountRepository
+	channelService *ChannelService
+	composite      *CompositeRouteResolver
 }
 
 // NewModelPlazaService 创建模型广场服务。
@@ -81,6 +84,9 @@ func NewModelPlazaService(
 	pricingService *PricingService,
 	billingService *BillingService,
 	resolver *ModelPricingResolver,
+	accountRepo AccountRepository,
+	channelService *ChannelService,
+	composite *CompositeRouteResolver,
 ) *ModelPlazaService {
 	return &ModelPlazaService{
 		channelRepo:    channelRepo,
@@ -88,7 +94,25 @@ func NewModelPlazaService(
 		pricingService: pricingService,
 		billingService: billingService,
 		resolver:       resolver,
+		accountRepo:    accountRepo,
+		channelService: channelService,
+		composite:      composite,
 	}
+}
+
+// ListPublicHealthGroupIDs restricts plaza metrics to public, active groups.
+func (s *ModelPlazaService) ListPublicHealthGroupIDs(ctx context.Context) ([]int64, error) {
+	groups, err := s.groupRepo.ListActive(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("list active groups: %w", err)
+	}
+	ids := make([]int64, 0, len(groups))
+	for _, group := range groups {
+		if !group.IsExclusive {
+			ids = append(ids, group.ID)
+		}
+	}
+	return ids, nil
 }
 
 // ListGroups 返回模型广场数据：每个活跃分组附带其可用模型与定价。

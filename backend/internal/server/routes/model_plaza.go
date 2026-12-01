@@ -26,5 +26,8 @@ func RegisterModelPlazaRoutes(
 	plaza.Use(middleware.BackendModeUserGuard(settingService))
 	{
 		plaza.GET("", h.ModelPlaza.Get)
+		plaza.GET("/home-models", h.ModelPlaza.HomeModels)
+		plaza.GET("/health", h.ModelPlaza.GetHealth)
+		plaza.GET("/exchange-rate", h.ModelPlaza.GetExchangeRate)
 	}
 }

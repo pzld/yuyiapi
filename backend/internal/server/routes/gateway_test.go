@@ -38,6 +38,7 @@ func newGatewayRoutesTestRouterWithConfig(cfg *config.Config, platform ...string
 			Gateway:       &handler.GatewayHandler{},
 			OpenAIGateway: &handler.OpenAIGatewayHandler{},
 			AsyncImage:    handler.NewAsyncImageHandler(nil, nil),
+			BYOK:          &handler.BYOKHandler{},
 		},
 		servermiddleware.APIKeyAuthMiddleware(func(c *gin.Context) {
 			groupID := int64(1)
@@ -56,6 +57,23 @@ func newGatewayRoutesTestRouterWithConfig(cfg *config.Config, platform ...string
 	)
 
 	return router
+}
+
+func TestGatewayRoutesBYOKOnly(t *testing.T) {
+	cfg := &config.Config{Gateway: config.GatewayConfig{
+		BYOKOnly:        true,
+		MaxBodySize:     1024 * 1024,
+		TextMaxBodySize: 1024 * 1024,
+	}}
+	router := newGatewayRoutesTestRouterWithConfig(cfg)
+	paths := make([]string, 0, len(router.Routes()))
+	for _, route := range router.Routes() {
+		paths = append(paths, route.Method+" "+route.Path)
+	}
+	require.ElementsMatch(t, []string{
+		"GET /byok/v1/models",
+		"POST /byok/v1/chat/completions",
+	}, paths)
 }
 
 func TestGatewayRoutesOpenAIResponsesCompactPathIsRegistered(t *testing.T) {

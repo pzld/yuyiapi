@@ -96,6 +96,41 @@ export async function getModelPlaza(options?: { signal?: AbortSignal }): Promise
   return data
 }
 
-export const modelPlazaAPI = { getModelPlaza }
+export interface HomeModel {
+  name: string
+  platform: string
+  group_id: number
+}
+
+async function getHomeModels(options?: { signal?: AbortSignal }): Promise<HomeModel[]> {
+  const { data } = await apiClient.get<HomeModel[]>('/model-plaza/home-models', { signal: options?.signal })
+  return data
+}
+
+export interface PlazaHealth {
+  platform: string
+  model: string
+  success_rate: number
+  ttft_p50_ms?: number
+  state: 'healthy' | 'warning' | 'critical' | 'unknown'
+  data_through: string
+}
+
+export async function getPlazaHealth(signal?: AbortSignal): Promise<PlazaHealth[]> {
+  const { data } = await apiClient.get<PlazaHealth[]>('/model-plaza/health', { signal })
+  return data
+}
+
+export interface PlazaExchangeRate {
+  usd_to_cny: number
+  published_at: string
+}
+
+export async function getPlazaExchangeRate(signal?: AbortSignal): Promise<PlazaExchangeRate | null> {
+  const { data } = await apiClient.get<PlazaExchangeRate | null>('/model-plaza/exchange-rate', { signal })
+  return data
+}
+
+export const modelPlazaAPI = { getModelPlaza, getHomeModels }
 
 export default modelPlazaAPI

@@ -20,14 +20,14 @@ export default {
   // Recharge / Subscription Page
   purchase: {
     title: '充值/订阅',
-    description: '通过内嵌页面完成充值/订阅',
-    rechargeDescription: '通过内嵌页面完成充值',
-    subscriptionDescription: '通过内嵌页面完成订阅',
+    description: '充值余额或开通订阅',
+    rechargeDescription: '为账户充值余额',
+    subscriptionDescription: '开通或续费订阅',
     openInNewTab: '新窗口打开',
     notEnabledTitle: '该功能未开启',
-    notEnabledDesc: '管理员暂未开启充值/订阅入口，请联系管理员。',
+    notEnabledDesc: '充值与订阅入口暂未开放，请联系客服。',
     notConfiguredTitle: '充值/订阅链接未配置',
-    notConfiguredDesc: '管理员已开启入口，但尚未配置充值/订阅链接，请联系管理员。'
+    notConfiguredDesc: '充值与订阅链接暂不可用，请联系客服。'
   },
 
   // Custom Page (iframe embed)
@@ -73,7 +73,7 @@ export default {
     title: '我的订阅',
     description: '查看您的订阅计划和用量',
     noActiveSubscriptions: '暂无有效订阅',
-    noActiveSubscriptionsDesc: '您没有任何有效订阅。请联系管理员获取订阅。',
+    noActiveSubscriptionsDesc: '您暂无有效订阅。如需订阅，请联系客服。',
     failedToLoad: '加载订阅失败',
     status: {
       active: '有效',
@@ -379,7 +379,8 @@ export default {
     tabSubscribe: '订阅',
     noPlans: '暂无可用订阅套餐',
     notAvailable: '充值功能暂未开放',
-    billingUnavailable: '充值与订阅均暂未开放，请联系管理员。',
+    billingUnavailable: '充值与订阅均暂未开放，请联系客服。',
+    onlinePaymentUnavailable: '暂无可用的线上支付方式。',
     confirmSubscription: '确认订阅',
     confirmCancel: '确定要取消此订单吗？',
     amountTooLow: '最低金额为 {min}',
@@ -422,7 +423,7 @@ export default {
       DAILY_LIMIT_EXCEEDED: '今日充值已达上限，剩余额度 {remaining}',
       PAYMENT_GATEWAY_ERROR: '支付方式不可用',
       NO_AVAILABLE_INSTANCE: '暂无可用的支付通道',
-      PAYMENT_PROVIDER_MISCONFIGURED: '支付通道配置错误，请联系管理员',
+      PAYMENT_PROVIDER_MISCONFIGURED: '支付通道配置错误，请联系客服',
       WXPAY_CONFIG_MISSING_KEY: '微信支付配置缺少必填项：{key}',
       WXPAY_CONFIG_INVALID_KEY_LENGTH: '微信支付 {key} 长度错误，应为 {expected} 字节（实际 {actual}）',
       WXPAY_CONFIG_INVALID_KEY: '微信支付 {key} 格式错误，请确认复制了完整的 PEM 内容',

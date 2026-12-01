@@ -1,10 +1,88 @@
 export default {
+  byokPublic: {
+    "navigation": "Site navigation",
+    "guide": "Quickstart",
+    "productName": "{siteName} · AI Gateway",
+    "homeTitle": "Bring your provider keys",
+    "homeTitleAccent": "and connect your models",
+    "homeDescription": "Bring your provider API keys. Your app calls multiple models through one endpoint, and each provider bills you directly.",
+    "requestExample": "Example request",
+    "sendFirstRequest": "Send your first request",
+    "providersTitle": "Supported providers",
+    "providersDescription": "Connect keys from your preferred providers. Available models depend on your provider account’s access.",
+    "workflowTitle": "Connect in three steps",
+    "steps": {
+      "prepare": {
+        "title": "Get a provider key",
+        "summary": "Enable API access with your chosen provider and have your API key and model ID ready."
+      },
+      "connect": {
+        "title": "Set up your YuYi key",
+        "summary": "Create a YuYi key, save your provider settings, and authorize the YuYi key for BYOK."
+      },
+      "request": {
+        "title": "Send your first request",
+        "summary": "List your available models, then send a chat request with one of the returned model IDs."
+      }
+    },
+    "onThisPage": "On this page",
+    "guideTitle": "Bring your own API key",
+    "guideDescription": "Set up your provider key, list your models, and send your first chat request through YuYi.",
+    "vendorKey": "Provider API key",
+    "vendorKeyRole": "Issued by your model provider. Enter it in the provider settings in YuYi. Your provider bills you for model usage.",
+    "yuyiKey": "YuYi key",
+    "yuyiKeyRole": "Created in YuYi. Enter it in your app's API key field or use it in the Authorization header.",
+    "createKey": "Select Create Key in the dashboard, enter a name, and save.",
+    "saveProvider": "Select a provider and enter its API key and model IDs. You can enter one model ID per line.",
+    "authorizeKey": "Authorize the key for BYOK, then copy the YuYi key from your key list.",
+    "openKeys": "Manage API keys",
+    "listInstruction": "Replace YOUR_YUYI_KEY with the YuYi key you copied and run the command in a terminal. Look for the model id values under data.",
+    "chatInstruction": "In the same terminal, run the next command. Replace PROVIDER/MODEL_ID with the full model ID returned above, including the provider prefix.",
+    "clientBase": "Use this Base URL in your client",
+    "copyCommand": "Copy {label} command",
+    "troubleshooting": "Common errors",
+    "errors": {
+      "401": "Check that your YuYi key is correct and active. Chat requests can also return an authentication error from the provider.",
+      "403": "Check that the YuYi key is authorized for BYOK and that your IP is allowed.",
+      "404": "Copy the full ID from your model list and check that the provider still offers the model to your account.",
+      "429": "Check rate and concurrency limits in YuYi and at your provider, then retry."
+    },
+    "usageHint": "When the provider reports usage, the BYOK dialog shows token and cache statistics. See your provider's invoice for charges."
+  },
+  apiQuickstart: {
+    title: 'API quickstart',
+    description: 'Create an API key, connect a model to your app or coding tool, and verify your first request in the usage log.',
+    createKey: 'Create a key and choose a group',
+    chooseGroup: 'Sign in, open API Keys, and select Create Key. Pick your model, then choose a group that offers it. The group determines which models and endpoints this key can use.',
+    checkAccess: 'Check the group’s billing type. Pay-as-you-go groups require an available balance. Subscription groups require an active subscription for that group. If you can’t select a group, check your account access or subscription.',
+    copyKey: 'Save and copy your YuYi API key. Store it in an environment variable or a secret manager and keep it out of your code repository.',
+    openPurchase: 'View billing options',
+    connectClient: 'Connect a client',
+    clientSetup: 'Select Use Key in the key list. Choose your client and OS, then use the Base URL and API key shown there. Follow that panel for Claude Code, Codex, Gemini CLI, and OpenCode.',
+    ccSwitch: 'If CC Switch is installed, select Import to CCS next to your key, then follow the prompts to import and activate the profile.',
+    firstRequest: 'Send your first API request',
+    listInstruction: 'These examples use Bash or Zsh. Replace YOUR_YUYI_KEY with your YuYi key. For groups that support /v1, run the command below and find a model id under data. If Use Key shows a dedicated URL, use that URL.',
+    requestInstruction: 'Choose a protocol supported by your group and replace YOUR_MODEL_ID with the full model ID. Run the example in the same terminal. For Gemini native or other dedicated protocols, follow the configuration in Use Key.',
+    protocol: 'API protocol',
+    result: 'Once the JSON response contains a model reply, look up the request in your usage log.',
+    checkUsage: 'Check usage and costs',
+    usageHint: 'Filter the usage log by key and time to check the model, input and output tokens, cache usage, and cost. For subscription limits, see My Subscriptions.',
+    troubleshooting: 'Troubleshoot a request',
+    errors: {
+      '401': 'Check the authentication header and make sure the key is complete, active, and unexpired.',
+      '403': 'Use the returned error code to check group access, IP restrictions, balance, and subscription status.',
+      '404': 'Check the Base URL for mistakes or a duplicate /v1, then confirm the endpoint and full model ID are available to your group.',
+      '429': 'Check rate, concurrency, and usage limits. For rate or concurrency limits, reduce parallel requests and retry after a short wait.',
+      '503': 'The group may have no upstream capacity available. Retry later or ask the site administrator to check the group.',
+    },
+  },
   batchImageGuide: {
     title: 'Batch Image Generation',
     description: 'Submit multiple prompts in one job and download the generated images when complete'
   },
   // Home Page
   home: {
+    byokStart: 'Connect a provider',
     viewDocs: 'View Documentation',
     docs: 'Docs',
     switchToLight: 'Switch to Light Mode',
@@ -14,10 +92,12 @@ export default {
     getStarted: 'Get Started',
     goToDashboard: 'Go to Dashboard',
     // User-focused value proposition
-    heroSubtitle: 'One Key, All AI Models',
-    heroDescription: 'No need to manage multiple subscriptions. Access Claude, GPT, Gemini and more with a single API key',
+    heroSubtitle: 'Connect models.',
+    heroAccent: 'Control usage.',
+    requestExample: 'API request example',
+    heroDescription: 'Access models available through YuYiAPI, manage keys and quotas by project, and review request history.',
     tags: {
-      subscriptionToApi: 'Subscription to API',
+      subscriptionToApi: 'Groups and API keys',
       stickySession: 'Session Persistence',
       realtimeBilling: 'Pay As You Go'
     },
@@ -49,12 +129,12 @@ export default {
       subtitle: 'Three simple steps to stress-free AI access'
     },
     features: {
-      unifiedGateway: 'One-Click Access',
-      unifiedGatewayDesc: 'Get a single API key to call all connected AI models. No separate applications needed.',
-      multiAccount: 'Always Reliable',
-      multiAccountDesc: 'Smart routing across multiple upstream accounts with automatic failover. Say goodbye to errors.',
-      balanceQuota: 'Pay What You Use',
-      balanceQuotaDesc: 'Usage-based billing with quota limits. Full visibility into team consumption.'
+      unifiedGateway: 'Model access by group',
+      unifiedGatewayDesc: 'Browse available models and channels, then create an API key for your project and choose its group.',
+      multiAccount: 'Upstream account routing',
+      multiAccountDesc: 'Route requests across upstream accounts with load balancing and failover configured by group.',
+      balanceQuota: 'Usage and quota limits',
+      balanceQuotaDesc: 'Review requests and usage by API key, and set a quota limit for each project.'
     },
     // Comparison section
     comparison: {
@@ -92,15 +172,9 @@ export default {
         }
       }
     },
-    providers: {
-      title: 'Supported AI Models',
-      description: 'One API, Multiple Choices',
-      supported: 'Supported',
-      soon: 'Soon',
-      claude: 'Claude',
-      gemini: 'Gemini',
-      antigravity: 'Antigravity',
-      more: 'More'
+    supportedPlatforms: {
+      title: 'Supported platforms',
+      description: 'The gateway has built-in integrations for these platforms. Available models depend on the site configuration.',
     },
     // CTA section
     cta: {

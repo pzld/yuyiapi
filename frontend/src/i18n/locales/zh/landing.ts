@@ -1,10 +1,88 @@
 export default {
+  byokPublic: {
+    "navigation": "站点导航",
+    "guide": "新手引导",
+    "productName": "{siteName} · AI 网关",
+    "homeTitle": "自带厂商 Key",
+    "homeTitleAccent": "接入你常用的模型",
+    "homeDescription": "接入你已有的厂商 API Key，应用用同一个地址调用多个模型，模型费用由各厂商直接结算。",
+    "requestExample": "请求示例",
+    "sendFirstRequest": "发出第一次请求",
+    "providersTitle": "可接入的模型厂商",
+    "providersDescription": "接入国内外厂商的 API Key。可用模型取决于你的厂商账号权限。",
+    "workflowTitle": "三步完成接入",
+    "steps": {
+      "prepare": {
+        "title": "准备厂商 Key",
+        "summary": "在想用的模型厂商开通 API，准备厂商 API Key 和模型 ID。"
+      },
+      "connect": {
+        "title": "配置并授权羽翼 Key",
+        "summary": "在羽翼控制台创建 Key，保存厂商配置，再为这把羽翼 Key 开启接入权限。"
+      },
+      "request": {
+        "title": "发出第一次请求",
+        "summary": "先查询可用模型，再用返回的模型 ID 发起一次对话。"
+      }
+    },
+    "onThisPage": "本页目录",
+    "guideTitle": "自带 Key 接入指南",
+    "guideDescription": "从准备厂商密钥开始，用羽翼 API 查到模型并完成第一次对话。",
+    "vendorKey": "厂商 API Key",
+    "vendorKeyRole": "由模型厂商提供，填在羽翼控制台的厂商配置里。模型费用进入对应厂商账单。",
+    "yuyiKey": "羽翼 Key",
+    "yuyiKeyRole": "由羽翼控制台创建，填在应用的 API Key 字段或请求的 Authorization 头中。",
+    "createKey": "在控制台点击「创建密钥」，输入名称并保存。",
+    "saveProvider": "选择厂商，填入厂商 Key 和模型 ID。多个模型 ID 可以每行填一个。",
+    "authorizeKey": "点击「授权此 Key」，再从密钥列表复制羽翼 Key。",
+    "openKeys": "前往密钥管理",
+    "listInstruction": "先把 YOUR_YUYI_KEY 换成复制的羽翼 Key，再在终端执行以下命令，查看 data 中的模型 id。",
+    "chatInstruction": "在同一终端运行下一条命令，把 PROVIDER/MODEL_ID 换成上一步返回的完整模型 ID，保留厂商前缀。",
+    "clientBase": "客户端的 Base URL 填写",
+    "copyCommand": "复制 {label} 命令",
+    "troubleshooting": "常见错误",
+    "errors": {
+      "401": "检查羽翼 Key 是否填对、是否有效。聊天请求也可能收到厂商的鉴权错误。",
+      "403": "检查这把羽翼 Key 是否已授权自带 Key 接入，以及它的 IP 访问限制。",
+      "404": "从模型列表复制完整 ID，并检查该模型在厂商侧是否仍可用。",
+      "429": "检查平台或厂商的请求频率和并发限制，并稍后重试。"
+    },
+    "usageHint": "厂商返回用量时，可以在自带 Key 接入窗口查看 Token 和缓存统计。费用以厂商账单为准。"
+  },
+  apiQuickstart: {
+    title: 'API 接入指南',
+    description: '从创建密钥开始，把模型接入应用或编码工具，再到控制台核对第一笔用量。',
+    createKey: '创建密钥并选择分组',
+    chooseGroup: '登录后打开「API 密钥」，点击「创建密钥」。先确认要用的模型，再选择提供该模型的分组。分组决定这把密钥可以走哪些模型和接口。',
+    checkAccess: '按分组的计费方式准备额度。按量分组需要可用余额，订阅分组需要该分组的有效订阅。分组不可选时，先确认你的账号权限或订阅。',
+    copyKey: '保存后复制羽翼 API 密钥。把它存到本地环境变量或密钥管理工具，避免提交到代码仓库。',
+    openPurchase: '查看充值与订阅',
+    connectClient: '接入客户端',
+    clientSetup: '在密钥列表点击「使用密钥」。按分组支持的客户端和系统复制配置，使用弹窗给出的 Base URL 与 API Key。Claude Code、Codex、Gemini CLI 和 OpenCode 的配置方式以该弹窗为准。',
+    ccSwitch: '已安装 CC Switch 时，可在密钥右侧点击「导入到 CCS」，按提示完成导入并切换到该配置。',
+    firstRequest: '发送第一条 API 请求',
+    listInstruction: '以下是 Bash 或 Zsh 的示例。把 YOUR_YUYI_KEY 换成自己的羽翼密钥。对支持 /v1 的分组，先运行下面的命令，从 data 里找到模型的 id。若「使用密钥」显示了专用地址，请使用那个地址。',
+    requestInstruction: '按分组支持的协议选择示例，把 YOUR_MODEL_ID 替换成完整模型 ID，再在同一个终端执行。使用 Gemini 原生或其他专用协议时，请按「使用密钥」里的配置操作。',
+    protocol: '接口协议',
+    result: '收到包含模型回复的 JSON 后，可以到用量记录核对这次请求。',
+    checkUsage: '核对用量与费用',
+    usageHint: '在「用量记录」按密钥和时间筛选，核对请求使用的模型、输入与输出 Token、缓存用量和费用。使用订阅时，也可以到「我的订阅」查看额度。',
+    troubleshooting: '常见错误怎么查',
+    errors: {
+      '401': '检查请求头、密钥是否完整，以及密钥是否已启用或过期。',
+      '403': '根据返回的错误码核对分组权限、IP 限制、余额和订阅状态。',
+      '404': '检查 Base URL 有没有写错或重复了 /v1，再确认所用接口和完整模型 ID 都适用于这个分组。',
+      '429': '检查频率、并发或额度限制。频率或并发触顶时，降低并发并稍后重试。',
+      '503': '分组可能暂时没有可用上游。稍后重试，或联系站点管理员确认分组状态。',
+    },
+  },
   batchImageGuide: {
     title: '图片批量生成',
     description: '一次提交多条提示词，任务完成后可统一下载图片结果'
   },
   // Home Page
   home: {
+    byokStart: '开始接入',
     viewDocs: '查看文档',
     docs: '文档',
     switchToLight: '切换到浅色模式',
@@ -14,10 +92,12 @@ export default {
     getStarted: '立即开始',
     goToDashboard: '进入控制台',
     // 新增：面向用户的价值主张
-    heroSubtitle: '一个密钥，畅用多个 AI 模型',
-    heroDescription: '无需管理多个订阅账号，一站式接入 Claude、GPT、Gemini 等主流 AI 服务',
+    heroSubtitle: '多模型轻松接，',
+    heroAccent: '用量心中有数。',
+    requestExample: 'API 请求示例',
+    heroDescription: '通过羽翼接入平台提供的模型，按项目管理密钥和额度，随时查看调用记录。',
     tags: {
-      subscriptionToApi: '订阅转 API',
+      subscriptionToApi: '分组与密钥',
       stickySession: '会话保持',
       realtimeBilling: '按量计费'
     },
@@ -49,12 +129,12 @@ export default {
       subtitle: '简单三步，开始省心使用 AI'
     },
     features: {
-      unifiedGateway: '一键接入',
-      unifiedGatewayDesc: '获取一个 API 密钥，即可调用所有已接入的 AI 模型，无需分别申请。',
-      multiAccount: '稳定可靠',
-      multiAccountDesc: '智能调度多个上游账号，自动切换和负载均衡，告别频繁报错。',
-      balanceQuota: '用多少付多少',
-      balanceQuotaDesc: '按实际使用量计费，支持设置配额上限，团队用量一目了然。'
+      unifiedGateway: '按分组接入模型',
+      unifiedGatewayDesc: '查看可用模型和渠道，为项目创建密钥并选择相应分组。',
+      multiAccount: '上游账号调度',
+      multiAccountDesc: '平台按分组配置调度上游账号，支持负载均衡和故障切换。',
+      balanceQuota: '查看用量与额度',
+      balanceQuotaDesc: '按密钥查看调用记录和用量，为项目设置额度上限。'
     },
     // 优势对比
     comparison: {
@@ -92,15 +172,9 @@ export default {
         }
       }
     },
-    providers: {
-      title: '已支持的 AI 模型',
-      description: '一个 API，多种选择',
-      supported: '已支持',
-      soon: '即将推出',
-      claude: 'Claude',
-      gemini: 'Gemini',
-      antigravity: 'Antigravity',
-      more: '更多'
+    supportedPlatforms: {
+      title: '支持接入的平台',
+      description: '羽翼网关内置以下平台的接入支持，具体可用模型由站点配置决定。',
     },
     // CTA 区块
     cta: {

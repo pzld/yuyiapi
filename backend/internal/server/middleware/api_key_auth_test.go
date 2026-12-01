@@ -1874,3 +1874,44 @@ func (r *stubUserSubscriptionRepo) IncrementUsage(ctx context.Context, id int64,
 func (r *stubUserSubscriptionRepo) BatchUpdateExpiredStatus(ctx context.Context) (int64, error) {
 	return 0, errors.New("not implemented")
 }
+
+func TestAPIKeyAuthBYOKSeparatesFundsFromKeyValidity(t *testing.T) {
+	expired := time.Now().Add(-time.Hour)
+	for _, tc := range []struct {
+		name      string
+		status    string
+		expiry    *time.Time
+		quotaUsed float64
+		want      int
+	}{
+		{name: "zero balance", status: service.StatusActive, want: http.StatusNoContent},
+		{name: "disabled", status: service.StatusAPIKeyDisabled, want: http.StatusUnauthorized},
+		{name: "expired status", status: service.StatusAPIKeyExpired, want: http.StatusForbidden},
+		{name: "runtime expiry", status: service.StatusActive, expiry: &expired, want: http.StatusForbidden},
+		{name: "quota lock", status: service.StatusActive, quotaUsed: 1, want: http.StatusTooManyRequests},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			key := &service.APIKey{
+				ID: 7, UserID: 20, Status: tc.status, ExpiresAt: tc.expiry, Quota: 1, QuotaUsed: tc.quotaUsed,
+				User: &service.User{ID: 20, Status: service.StatusActive},
+			}
+			repo := &stubApiKeyRepo{getByKey: func(context.Context, string) (*service.APIKey, error) {
+				return key, nil
+			}}
+			cfg := &config.Config{RunMode: config.RunModeStandard}
+			svc := service.NewAPIKeyService(repo, nil, nil, nil, nil, nil, cfg)
+			r := gin.New()
+			r.POST("/byok/v1/chat/completions", APIKeyAuthForBYOK(svc, cfg), func(c *gin.Context) {
+				authed, ok := GetAPIKeyFromContext(c)
+				require.True(t, ok)
+				require.Equal(t, key.ID, authed.ID)
+				c.Status(http.StatusNoContent)
+			})
+			req := httptest.NewRequest(http.MethodPost, "/byok/v1/chat/completions", nil)
+			req.Header.Set("Authorization", "Bearer yuyi-key")
+			result := httptest.NewRecorder()
+			r.ServeHTTP(result, req)
+			require.Equal(t, tc.want, result.Code, result.Body.String())
+		})
+	}
+}

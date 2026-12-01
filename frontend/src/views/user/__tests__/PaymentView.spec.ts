@@ -4,6 +4,7 @@ import PaymentView from '../PaymentView.vue'
 import { PAYMENT_RECOVERY_STORAGE_KEY } from '@/components/payment/paymentFlow'
 import { formatPaymentAmount } from '@/components/payment/currency'
 import AmountInput from '@/components/payment/AmountInput.vue'
+import ManualRecharge from '@/components/payment/ManualRecharge.vue'
 import SubscriptionPlanCard from '@/components/payment/SubscriptionPlanCard.vue'
 import en from '@/i18n/locales/en'
 import zh from '@/i18n/locales/zh'
@@ -319,6 +320,61 @@ describe('PaymentView help text', () => {
     await flushPromises()
     return wrapper
   }
+
+  it('keeps customer support out of both checkout tabs', async () => {
+    getCheckoutInfo.mockReset().mockResolvedValue(checkoutInfoWithPlansFixture())
+    const wrapper = shallowMount(PaymentView, {
+      global: {
+        stubs: {
+          AppLayout: { template: '<div><slot /></div>' },
+          Teleport: true,
+          Transition: false,
+        },
+      },
+    })
+
+    try {
+      await flushPromises()
+      expect(wrapper.findComponent(AmountInput).exists()).toBe(true)
+      expect(wrapper.find('button[aria-haspopup="dialog"]').exists()).toBe(false)
+
+      const subscribeTab = wrapper.findAll('button').find(button => button.text() === 'payment.tabSubscribe')
+      expect(subscribeTab).toBeDefined()
+      await subscribeTab!.trigger('click')
+      expect(wrapper.findComponent(SubscriptionPlanCard).exists()).toBe(true)
+      expect(wrapper.find('button[aria-haspopup="dialog"]').exists()).toBe(false)
+      expect(createOrder).not.toHaveBeenCalled()
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it.each([false, true])('shows manual recharge when online payment is %s and no methods are available', async (paymentEnabled) => {
+    appStoreState.setPublicSettings({ payment_enabled: paymentEnabled })
+    getCheckoutInfo.mockReset().mockResolvedValue(
+      paymentEnabled ? checkoutInfoFixture({ methods: {} }) : checkoutInfoFixture(),
+    )
+    const wrapper = shallowMount(PaymentView, {
+      global: {
+        stubs: {
+          AppLayout: { template: '<div><slot /></div>' },
+          Teleport: true,
+          Transition: false,
+        },
+      },
+    })
+
+    try {
+      await flushPromises()
+      expect(getCheckoutInfo).toHaveBeenCalledTimes(paymentEnabled ? 1 : 0)
+      expect(wrapper.findComponent(ManualRecharge).exists()).toBe(true)
+      expect(wrapper.findComponent(AmountInput).exists()).toBe(false)
+      expect(createOrder).not.toHaveBeenCalled()
+    } finally {
+      wrapper.unmount()
+      appStoreState.setPublicSettings(undefined)
+    }
+  })
 
   it('renders headings, emphasis, links, and lists in payment help without starting checkout', async () => {
     const wrapper = await mountHelp('## Recharge help\n\n**Read first**\n\n- [Contact support](https://example.com/help)')
