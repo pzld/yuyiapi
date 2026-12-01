@@ -8,11 +8,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 17.6}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 50.0, "sale": 88.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 1.76}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 12.5, "sale": 22.0}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 35.2}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 19.2}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 50.0, "sale": 96}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 1.92}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 12.5, "sale": 24}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 38.4}}
       ]
     },
     {
@@ -22,12 +22,12 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 8.8}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 50.0, "sale": 44.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.25, "sale": 0.22}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 12.5, "sale": 11.0}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 17.6}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 8.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 9.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 50.0, "sale": 48}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.25, "sale": 0.24}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 12.5, "sale": 12}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 19.2}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 9.6}}
       ]
     },
     {
@@ -37,12 +37,12 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 40.0, "sale": 35.2}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.176}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 8.8}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 16.0, "sale": 14.08}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 8.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 40.0, "sale": 38.4}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.192}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 9.6}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 16.0, "sale": 15.36}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 9.6}}
       ]
     },
     {
@@ -52,11 +52,11 @@
       "contextWindow": 200000,
       "maxOutputTokens": 64000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 1.76}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 8.8}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.176}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 2.2}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 3.52}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 1.92}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 9.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.192}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 2.4}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 3.84}}
       ]
     },
     {
@@ -66,11 +66,11 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.088}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.44}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.01, "sale": 0.0088}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 0.125, "sale": 0.11}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 0.625, "sale": 0.55}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.096}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.48}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.01, "sale": 0.0096}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 0.125, "sale": 0.12}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 0.625, "sale": 0.6}}
       ]
     },
     {
@@ -80,11 +80,11 @@
       "contextWindow": 200000,
       "maxOutputTokens": 64000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 8.8}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 44.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.88}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 11.0}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 17.6}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 9.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 48}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.96}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 12}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 19.2}}
       ]
     },
     {
@@ -94,11 +94,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 8.8}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 44.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.88}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 11.0}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 17.6}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 9.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 48}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.96}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 12}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 19.2}}
       ]
     },
     {
@@ -108,11 +108,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 8.8}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 44.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.88}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 11.0}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 17.6}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 9.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 48}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.96}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 12}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 19.2}}
       ]
     },
     {
@@ -122,11 +122,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 22.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.44}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 5.5}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 8.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 24}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.48}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 6}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 9.6}}
       ]
     },
     {
@@ -136,11 +136,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 22.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.44}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 5.5}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 8.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 25.0, "sale": 24}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.48}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 6.25, "sale": 6}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 9.6}}
       ]
     },
     {
@@ -150,11 +150,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 3.52}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 17.6}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.176}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 3.84}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 19.2}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.192}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}}
       ]
     },
     {
@@ -164,11 +164,11 @@
       "contextWindow": 200000,
       "maxOutputTokens": 64000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 26.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.3, "sale": 0.528}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 6.6}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 10.56}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 28.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.3, "sale": 0.576}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 7.2}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 11.52}}
       ]
     },
     {
@@ -178,11 +178,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 26.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.3, "sale": 0.528}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 6.6}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 10.56}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 28.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.3, "sale": 0.576}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 7.2}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 11.52}}
       ]
     },
     {
@@ -192,11 +192,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 8.8}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.176}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.2}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 3.52}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 9.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.192}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.4}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 3.84}}
       ]
     },
     {
@@ -206,12 +206,12 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 8.8}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.088}},
-        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.2}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 3.52}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 8.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 9.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.096}},
+        {"type": "cache_write_5m", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.4}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 3.84}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 9.6}}
       ]
     },
     {
@@ -221,9 +221,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 384000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.66}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 2.64}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.02, "sale": 0.0132}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.72}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 2.88}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.02, "sale": 0.0144}}
       ]
     },
     {
@@ -233,9 +233,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 384000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.5, "sale": 4.455}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 13.5, "sale": 13.365}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.15, "sale": 0.1485}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.5, "sale": 4.86}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 13.5, "sale": 14.58}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.15, "sale": 0.162}}
       ]
     },
     {
@@ -245,10 +245,10 @@
       "contextWindow": 64000,
       "maxOutputTokens": 32000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.3, "sale": 0.66}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 5.5}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 66.0}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.3, "sale": 0.72}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 6}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 72}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -258,10 +258,10 @@
       "contextWindow": 128000,
       "maxOutputTokens": 32000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 1.1}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 6.6}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 60.0, "sale": 132.0}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 1.2}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 7.2}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 60.0, "sale": 144}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -271,10 +271,10 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.25, "sale": 0.55}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.3}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 66.0}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.25, "sale": 0.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.6}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 72}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -284,10 +284,10 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 65536,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 4.4}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 26.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.44}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 4.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 28.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.48}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -297,11 +297,11 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 65536,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.3}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 9.0, "sale": 19.8}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.15, "sale": 0.33}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}},
-        {"type": "google_maps_grounding", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 9.0, "sale": 21.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.15, "sale": 0.36}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}},
+        {"type": "google_maps_grounding", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -311,11 +311,11 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 65536,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.25, "sale": 0.55}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.3}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.025, "sale": 0.055}},
-        {"type": "audio_input", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 1.1}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.25, "sale": 0.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.025, "sale": 0.06}},
+        {"type": "audio_input", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 1.2}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -325,12 +325,12 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 65536,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.75, "sale": 1.65}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 8.25}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.165}},
-        {"type": "cache_storage", "unit": "per_M_tokens_per_hour", "billing": {"base": 0.5, "sale": 1.1}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}},
-        {"type": "google_maps_grounding", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.75, "sale": 1.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 9}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.18}},
+        {"type": "cache_storage", "unit": "per_M_tokens_per_hour", "billing": {"base": 0.5, "sale": 1.2}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}},
+        {"type": "google_maps_grounding", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -340,11 +340,11 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 65536,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.75, "sale": 1.65}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 8.25}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.165}},
-        {"type": "cache_storage", "unit": "per_M_tokens_per_hour", "billing": {"base": 0.5, "sale": 1.1}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.75, "sale": 1.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 9}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.18}},
+        {"type": "cache_storage", "unit": "per_M_tokens_per_hour", "billing": {"base": 0.5, "sale": 1.2}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -354,10 +354,10 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 65536,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.75, "sale": 0.99}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 4.95}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.099}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 18.48}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.75, "sale": 1.08}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 3.75, "sale": 5.4}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.108}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 20.16}}
       ]
     },
     {
@@ -367,10 +367,10 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 4.4}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 26.4}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 120.0, "sale": 264.0}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 4.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 28.8}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 120.0, "sale": 288}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -380,9 +380,9 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 1048576,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 26.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.264}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 28.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.288}}
       ]
     },
     {
@@ -392,9 +392,9 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 1048576,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 26.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.264}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 28.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.288}}
       ]
     },
     {
@@ -404,9 +404,9 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 1048576,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 1.98}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 7.5, "sale": 9.9}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.099}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 2.16}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 7.5, "sale": 10.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.075, "sale": 0.108}}
       ]
     },
     {
@@ -416,9 +416,9 @@
       "contextWindow": 1048576,
       "maxOutputTokens": 1048576,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 3.96}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 19.8}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.15, "sale": 0.198}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 3.0, "sale": 4.32}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 21.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.15, "sale": 0.216}}
       ]
     },
     {
@@ -428,10 +428,10 @@
       "contextWindow": 131072,
       "maxOutputTokens": 32768,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.3}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 7.5, "sale": 16.5}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 66.0}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 30.8}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 3.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 7.5, "sale": 18}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 72}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 14.0, "sale": 33.6}}
       ]
     },
     {
@@ -441,9 +441,9 @@
       "contextWindow": null,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 28.0, "sale": 18.48}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.32}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 28.0, "sale": 20.16}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.44}}
       ]
     },
     {
@@ -453,9 +453,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 28.0, "sale": 18.48}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.32}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 28.0, "sale": 20.16}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.44}}
       ]
     },
     {
@@ -465,9 +465,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 5.28}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 28.0, "sale": 18.48}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.32}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 5.76}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 28.0, "sale": 20.16}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.44}}
       ]
     },
     {
@@ -477,9 +477,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.8, "sale": 0.528}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.8, "sale": 1.848}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.23, "sale": 0.1518}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.8, "sale": 0.576}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.8, "sale": 2.016}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.23, "sale": 0.1656}}
       ]
     },
     {
@@ -489,9 +489,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.32}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 7.0, "sale": 4.62}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 5.57, "sale": 3.6762}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.44}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 7.0, "sale": 5.04}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 5.57, "sale": 4.0104}}
       ]
     },
     {
@@ -501,9 +501,9 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 1.65}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 9.9}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.165}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 1.8}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 10.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.18}}
       ]
     },
     {
@@ -513,9 +513,9 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.88}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 5.28}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.088}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.96}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 5.76}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.096}}
       ]
     },
     {
@@ -525,10 +525,10 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.66}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 3.3}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.033}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 0.825}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.72}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 3.6}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.036}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 0.9}}
       ]
     },
     {
@@ -538,11 +538,11 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.44}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 2.2}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.05, "sale": 0.022}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 0.55}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 4.4}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.48}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 2.4}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.05, "sale": 0.024}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 0.6}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 4.8}}
       ]
     },
     {
@@ -552,12 +552,12 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 3.52}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 40.0, "sale": 17.6}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.4, "sale": 0.176}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.4}},
-        {"type": "cache_write_12h", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 8.8}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 4.4}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 3.84}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 40.0, "sale": 19.2}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.4, "sale": 0.192}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.8}},
+        {"type": "cache_write_12h", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 9.6}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 4.8}}
       ]
     },
     {
@@ -567,12 +567,12 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.88}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.044}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 1.1}},
-        {"type": "cache_write_12h", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 2.2}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 4.4}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.96}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.048}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 1.2}},
+        {"type": "cache_write_12h", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 2.4}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 10.0, "sale": 4.8}}
       ]
     },
     {
@@ -582,10 +582,10 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 3.3}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 50.0, "sale": 16.5}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.33}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 12.5, "sale": 4.125}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 3.6}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 50.0, "sale": 18}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.36}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 12.5, "sale": 4.5}}
       ]
     },
     {
@@ -595,10 +595,10 @@
       "contextWindow": 1050000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.88}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.088}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 1.1}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 0.96}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.096}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 1.2}}
       ]
     },
     {
@@ -608,11 +608,11 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.1}},
-        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 26.4}},
-        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.2}},
+        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 28.8}},
+        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}}
       ]
     },
     {
@@ -622,11 +622,11 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.1}},
-        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 26.4}},
-        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.2}},
+        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 28.8}},
+        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}}
       ]
     },
     {
@@ -636,11 +636,11 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.1}},
-        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 26.4}},
-        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.2}},
+        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 28.8}},
+        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}}
       ]
     },
     {
@@ -650,11 +650,11 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.1}},
-        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 26.4}},
-        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.2}},
+        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 28.8}},
+        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}}
       ]
     },
     {
@@ -664,11 +664,11 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.4}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.1}},
-        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.04}},
-        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 26.4}},
-        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.76}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 5.0, "sale": 4.8}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.2}},
+        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 7.68}},
+        {"type": "image_output", "unit": "per_M_tokens", "billing": {"base": 30.0, "sale": 28.8}},
+        {"type": "image_cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.92}}
       ]
     },
     {
@@ -678,9 +678,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.375}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.75}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.22}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.5}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 3}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.24}}
       ]
     },
     {
@@ -690,10 +690,10 @@
       "contextWindow": 1000000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.375}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.75}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.22}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 5.5}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.5}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 3}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.24}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 6}}
       ]
     },
     {
@@ -703,10 +703,10 @@
       "contextWindow": 1000000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.375}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.75}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.22}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 5.5}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.5}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 3}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.24}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 6}}
       ]
     },
     {
@@ -716,10 +716,10 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.375}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.75}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.22}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 5.5}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.25, "sale": 1.5}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 3}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.24}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 6}}
       ]
     },
     {
@@ -729,10 +729,10 @@
       "contextWindow": 500000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.2}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 6.6}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.55}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 5.5}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.4}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 7.2}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.6}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 6}}
       ]
     },
     {
@@ -742,10 +742,10 @@
       "contextWindow": 500000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.2}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 6.6}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.55}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 5.5}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.4}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 7.2}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.6}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 6}}
       ]
     },
     {
@@ -755,10 +755,10 @@
       "contextWindow": 500000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.2}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 6.6}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.55}},
-        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 5.5}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.4}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 6.0, "sale": 7.2}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.5, "sale": 0.6}},
+        {"type": "web_search", "unit": "per_k_calls", "billing": {"base": 5.0, "sale": 6}}
       ]
     },
     {
@@ -768,9 +768,9 @@
       "contextWindow": 256000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 1.1}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.2}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.22}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 1.2}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 2.4}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.2, "sale": 0.24}}
       ]
     },
     {
@@ -780,8 +780,8 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "image_input", "unit": "per_image", "billing": {"base": 0.002, "sale": 0.0022}},
-        {"type": "image_output", "unit": "per_image", "billing": {"base": 0.02, "sale": 0.022}}
+        {"type": "image_input", "unit": "per_image", "billing": {"base": 0.002, "sale": 0.0024}},
+        {"type": "image_output", "unit": "per_image", "billing": {"base": 0.02, "sale": 0.024}}
       ]
     },
     {
@@ -791,10 +791,10 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "image_input", "unit": "per_image", "billing": {"base": 0.01, "sale": 0.011}},
-        {"type": "image_output", "unit": "per_image", "billing": {"base": 0.05, "sale": 0.055}},
-        {"type": "image_output_1024px", "unit": "per_image", "billing": {"base": 0.01, "sale": 0.011}},
-        {"type": "image_output_2048px", "unit": "per_image", "billing": {"base": 0.06, "sale": 0.066}}
+        {"type": "image_input", "unit": "per_image", "billing": {"base": 0.01, "sale": 0.012}},
+        {"type": "image_output", "unit": "per_image", "billing": {"base": 0.05, "sale": 0.06}},
+        {"type": "image_output_1024px", "unit": "per_image", "billing": {"base": 0.01, "sale": 0.012}},
+        {"type": "image_output_2048px", "unit": "per_image", "billing": {"base": 0.06, "sale": 0.072}}
       ]
     },
     {
@@ -804,9 +804,9 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "image_output", "unit": "per_image", "billing": {"base": 0.05, "sale": 0.055}},
-        {"type": "image_output_1024px", "unit": "per_image", "billing": {"base": 0.05, "sale": 0.055}},
-        {"type": "image_output_2048px", "unit": "per_image", "billing": {"base": 0.07, "sale": 0.077}}
+        {"type": "image_output", "unit": "per_image", "billing": {"base": 0.05, "sale": 0.06}},
+        {"type": "image_output_1024px", "unit": "per_image", "billing": {"base": 0.05, "sale": 0.06}},
+        {"type": "image_output_2048px", "unit": "per_image", "billing": {"base": 0.07, "sale": 0.084}}
       ]
     },
     {
@@ -816,9 +816,9 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "image_input", "unit": "per_image", "billing": {"base": 0.002, "sale": 0.0022}},
-        {"type": "video_output", "unit": "per_second", "billing": {"base": 0.05, "sale": 0.055}},
-        {"type": "video_output_720p", "unit": "per_second", "billing": {"base": 0.07, "sale": 0.077}}
+        {"type": "image_input", "unit": "per_image", "billing": {"base": 0.002, "sale": 0.0024}},
+        {"type": "video_output", "unit": "per_second", "billing": {"base": 0.05, "sale": 0.06}},
+        {"type": "video_output_720p", "unit": "per_second", "billing": {"base": 0.07, "sale": 0.084}}
       ]
     },
     {
@@ -828,10 +828,10 @@
       "contextWindow": null,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 0.01, "sale": 0.011}},
-        {"type": "video_output", "unit": "per_second", "billing": {"base": 0.08, "sale": 0.088}},
-        {"type": "video_output_720p", "unit": "per_second", "billing": {"base": 0.14, "sale": 0.154}},
-        {"type": "video_output_1080p", "unit": "per_second", "billing": {"base": 0.25, "sale": 0.275}}
+        {"type": "image_input", "unit": "per_M_tokens", "billing": {"base": 0.01, "sale": 0.012}},
+        {"type": "video_output", "unit": "per_second", "billing": {"base": 0.08, "sale": 0.096}},
+        {"type": "video_output_720p", "unit": "per_second", "billing": {"base": 0.14, "sale": 0.168}},
+        {"type": "video_output_1080p", "unit": "per_second", "billing": {"base": 0.25, "sale": 0.3}}
       ]
     },
     {
@@ -841,7 +841,7 @@
       "contextWindow": 32000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.294, "sale": 0.24255}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.294, "sale": 0.2646}}
       ]
     },
     {
@@ -851,7 +851,7 @@
       "contextWindow": 32000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.294, "sale": 0.24255}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.294, "sale": 0.2646}}
       ]
     },
     {
@@ -861,9 +861,9 @@
       "contextWindow": 262144,
       "maxOutputTokens": 262144,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 6.5, "sale": 4.29}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 27.0, "sale": 17.82}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.066}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 6.5, "sale": 4.68}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 27.0, "sale": 19.44}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.072}}
       ]
     },
     {
@@ -873,9 +873,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 13.2}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 100.0, "sale": 66.0}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.32}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 20.0, "sale": 14.4}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 100.0, "sale": 72}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.44}}
       ]
     },
     {
@@ -885,11 +885,11 @@
       "contextWindow": 1000000,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 13.0, "sale": 8.58}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 68.0, "sale": 44.88}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.3, "sale": 0.858}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 13.0, "sale": 8.58}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 26.0, "sale": 17.16}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 13.0, "sale": 9.36}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 68.0, "sale": 48.96}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.3, "sale": 0.936}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 13.0, "sale": 9.36}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 26.0, "sale": 18.72}}
       ]
     },
     {
@@ -899,11 +899,11 @@
       "contextWindow": 1048576,
       "maxOutputTokens": null,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 26.0, "sale": 17.16}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 136.0, "sale": 89.76}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.3, "sale": 0.858}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 26.0, "sale": 17.16}},
-        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 52.0, "sale": 34.32}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 26.0, "sale": 18.72}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 136.0, "sale": 97.92}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.3, "sale": 0.936}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 26.0, "sale": 18.72}},
+        {"type": "cache_write_1h", "unit": "per_M_tokens", "billing": {"base": 52.0, "sale": 37.44}}
       ]
     },
     {
@@ -913,10 +913,10 @@
       "contextWindow": 204800,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.1, "sale": 1.386}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.4, "sale": 5.544}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.21, "sale": 0.1386}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.625, "sale": 1.7325}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.1, "sale": 1.512}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.4, "sale": 6.048}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.21, "sale": 0.1512}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.625, "sale": 1.89}}
       ]
     },
     {
@@ -926,10 +926,10 @@
       "contextWindow": 204800,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.1, "sale": 1.386}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.4, "sale": 5.544}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.42, "sale": 0.2772}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.625, "sale": 1.7325}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.1, "sale": 1.512}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.4, "sale": 6.048}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.42, "sale": 0.3024}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.625, "sale": 1.89}}
       ]
     },
     {
@@ -939,9 +939,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.1, "sale": 1.386}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.4, "sale": 5.544}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.42, "sale": 0.2772}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.1, "sale": 1.512}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.4, "sale": 6.048}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.42, "sale": 0.3024}}
       ]
     },
     {
@@ -951,9 +951,9 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 524288,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.66}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 2.64}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.066}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 1.0, "sale": 0.72}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 4.0, "sale": 2.88}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.072}}
       ]
     },
     {
@@ -963,10 +963,10 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.54}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 6.16}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.4, "sale": 0.308}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 1.925}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 2.0, "sale": 1.68}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 6.72}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.4, "sale": 0.336}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 2.5, "sale": 2.1}}
       ]
     },
     {
@@ -976,10 +976,10 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.8, "sale": 0.616}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.7, "sale": 2.079}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.077}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 1.4, "sale": 1.078}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 0.8, "sale": 0.672}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 2.7, "sale": 2.268}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.1, "sale": 0.084}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 1.4, "sale": 1.176}}
       ]
     },
     {
@@ -989,10 +989,10 @@
       "contextWindow": 1000000,
       "maxOutputTokens": 131072,
       "charges": [
-        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 9.24}},
-        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 36.0, "sale": 27.72}},
-        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 1.155}},
-        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 11.55}}
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 12.0, "sale": 10.08}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 36.0, "sale": 30.24}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 1.5, "sale": 1.26}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 15.0, "sale": 12.6}}
       ]
     }
   ]

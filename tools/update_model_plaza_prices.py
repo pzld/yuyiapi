@@ -8,7 +8,7 @@ from urllib.request import urlopen
 
 
 SOURCE = "https://wandapi.ai/zh/models"
-RETAIL_MULTIPLIER = Decimal("2.2")
+RETAIL_MULTIPLIER = Decimal("2.4")
 YUAN_PER_CREDIT = Decimal("1")
 CATALOG_PATH = (
     Path(__file__).resolve().parents[1]

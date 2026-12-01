@@ -28,12 +28,12 @@ func TestWandNativeGatewayDebitsModelPlazaPrice(t *testing.T) {
 		},
 		ChannelUsageFields: ChannelUsageFields{BillingModelSource: BillingModelSourceRequested, OriginalModel: "claude-opus-4-6"},
 	}
-	const want = 17.60 + 88.00 + 1.76 + 22.00 + 35.20
+	const want = 19.20 + 96.00 + 1.92 + 24.00 + 38.40
 	require.InDelta(t, want, svc.QuoteUsageCost(context.Background(), input), 1e-9)
 	require.NoError(t, svc.RecordUsage(context.Background(), input))
 	require.InDelta(t, want, billing.lastCmd.BalanceCost, 1e-9)
 	require.InDelta(t, want, logs.lastLog.ActualCost, 1e-9)
-	require.InDelta(t, 57.20, logs.lastLog.CacheCreationCost, 1e-9)
+	require.InDelta(t, 62.40, logs.lastLog.CacheCreationCost, 1e-9)
 	require.Equal(t, 1.0, logs.lastLog.RateMultiplier)
 }
 
@@ -55,7 +55,7 @@ func TestWandOpenAIGatewayDebitsModelPlazaPrice(t *testing.T) {
 			},
 		},
 	}
-	const want = .88 + 4.4 + .044 + 1.1 + 2.2 + .0044
+	const want = .96 + 4.8 + .048 + 1.2 + 2.4 + .0048
 	require.NoError(t, svc.RecordUsage(context.Background(), input))
 	require.InDelta(t, want, billing.lastCmd.BalanceCost, 1e-9)
 	require.InDelta(t, want, logs.lastLog.ActualCost, 1e-9)
@@ -73,7 +73,7 @@ func TestWandRetailPriceScope(t *testing.T) {
 	cost := calculateWandRetailCost(prices, wandUsage{tokens: UsageTokens{
 		InputTokens: 1_000_000, OutputTokens: 1_000_000, CacheReadTokens: 1_000_000,
 	}})
-	require.InDelta(t, .66+2.64+.0132, cost.ActualCost, 1e-9)
+	require.InDelta(t, .72+2.88+.0144, cost.ActualCost, 1e-9)
 	require.Nil(t, wandPricesForRequest(account, "deepseek-flash", "unlisted-model"))
 	require.Nil(t, calculateWandRetailCost(prices, wandUsage{imageCount: 1}))
 }
@@ -81,21 +81,21 @@ func TestWandRetailPriceScope(t *testing.T) {
 func TestWandRetailStorageAndMediaPrices(t *testing.T) {
 	geminiPrices := wandRetailCatalog["gemini-3.6-flash"]
 	storageCost := calculateWandRetailCost(geminiPrices, wandUsage{storageTokenHours: 2_000_000})
-	require.InDelta(t, 2.20, storageCost.ActualCost, 1e-9)
+	require.InDelta(t, 2.40, storageCost.ActualCost, 1e-9)
 
 	imageCost := calculateWandRetailCost(wandRetailCatalog["grok-imagine-image-2.0"], wandUsage{
 		imageCount: 2, imageSize: "2048x2048",
 	})
-	require.InDelta(t, .132, imageCost.ActualCost, 1e-9)
+	require.InDelta(t, .144, imageCost.ActualCost, 1e-9)
 	videoCost := calculateWandRetailCost(wandRetailCatalog["grok-imagine-video-1.5"], wandUsage{
 		videoCount: 1, videoSeconds: 6, videoResolution: "1080p",
 	})
-	require.InDelta(t, 1.65, videoCost.ActualCost, 1e-9)
+	require.InDelta(t, 1.80, videoCost.ActualCost, 1e-9)
 
 	tokenImageCost := calculateWandRetailCost(wandRetailCatalog["gpt-image-2"], wandUsage{imageCount: 1, tokens: UsageTokens{
 		InputTokens: 2_000_000, ImageInputTokens: 1_000_000,
 		CacheReadTokens: 2_000_000, ImageCacheReadTokens: 1_000_000,
 		OutputTokens: 1_000_000, ImageOutputTokens: 1_000_000,
 	}})
-	require.InDelta(t, 4.4+7.04+1.1+1.76+26.4, tokenImageCost.ActualCost, 1e-9)
+	require.InDelta(t, 4.8+7.68+1.2+1.92+28.8, tokenImageCost.ActualCost, 1e-9)
 }

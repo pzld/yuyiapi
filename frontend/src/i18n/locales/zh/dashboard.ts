@@ -163,6 +163,7 @@ export default {
     nameLabel: '名称',
     namePlaceholder: '我的 API 密钥',
     groupLabel: '分组',
+    groupBillingHint: '分组倍率适用于常规计费。采用单独定价的模型按对应单价结算，实际扣费可在使用记录查看。',
     providerLabel: '厂商',
     providers: {
       anthropic: 'Anthropic',

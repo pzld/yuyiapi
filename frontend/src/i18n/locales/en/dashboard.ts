@@ -163,6 +163,7 @@ export default {
     nameLabel: 'Name',
     namePlaceholder: 'My API Key',
     groupLabel: 'Group',
+    groupBillingHint: 'The group multiplier applies to standard billing. Models with separate pricing use their own rates. Check Usage for the amount charged.',
     providerLabel: 'Provider',
     providers: {
       anthropic: 'Anthropic',

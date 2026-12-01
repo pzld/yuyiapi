@@ -27,12 +27,14 @@
       <div class="flex shrink-0 flex-col items-end gap-1">
         <!-- Rate pill (platform color) -->
         <span v-if="rateMultiplier !== undefined" :class="['inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold', ratePillClass]">
+          <span v-if="rateLabel" class="mr-1">{{ rateLabel }}</span>
           <template v-if="hasCustomRate">
             <span class="mr-1 line-through opacity-50">{{ rateMultiplier }}x</span>
             <span class="font-bold">{{ userRateMultiplier }}x</span>
           </template>
           <template v-else>
-            {{ rateMultiplier }}x {{ t('admin.groups.rateLabel') }}
+            {{ rateMultiplier }}x
+            <span v-if="!rateLabel" class="ml-1">{{ t('admin.groups.rateLabel') }}</span>
           </template>
         </span>
         <span
@@ -73,6 +75,7 @@ interface Props {
   platform: GroupPlatform
   subscriptionType?: SubscriptionType
   rateMultiplier?: number
+  rateLabel?: string
   userRateMultiplier?: number | null
   peakRateEnabled?: boolean
   peakStart?: string
