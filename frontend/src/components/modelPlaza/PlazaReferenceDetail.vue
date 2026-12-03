@@ -5,10 +5,7 @@
         <h2 class="text-lg font-semibold">{{ t('modelPlaza.reference.quoteTitle') }}</h2>
         <p class="detail-muted mt-1 text-sm">{{ exchangeDescription }}</p>
       </div>
-      <span v-if="model.discountPercent > 0" class="plaza-discount">{{ t('modelPlaza.reference.discount', {
-        fold: (100 - model.discountPercent) / 10,
-        percent: model.discountPercent
-      }) }}</span>
+      <span v-if="discount" class="plaza-discount">{{ t('modelPlaza.reference.discount', discount) }}</span>
     </div>
 
     <dl v-if="model.contextWindow || model.maxOutputTokens" class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
@@ -45,14 +42,16 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { PlazaHealth } from '@/api/modelPlaza'
 import PlazaModelHealth from './PlazaModelHealth.vue'
 import PlazaQuote from './PlazaQuote.vue'
-import { referenceChargeKey, referenceUnitKey, type ReferenceModel } from './referenceCatalog'
+import { modelCnyDiscount, referenceChargeKey, referenceUnitKey, type ReferenceModel } from './referenceCatalog'
 
-defineProps<{ model: ReferenceModel; health?: PlazaHealth; marketUsdToCny?: number; exchangeDescription: string }>()
+const props = defineProps<{ model: ReferenceModel; health?: PlazaHealth; marketUsdToCny?: number; exchangeDescription: string }>()
 const { t, n } = useI18n()
+const discount = computed(() => modelCnyDiscount(props.model, props.marketUsdToCny))
 </script>
 
 <style scoped>

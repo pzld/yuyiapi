@@ -13,10 +13,7 @@
             </template>
           </p>
         </div>
-        <span v-if="model.discountPercent > 0" class="plaza-discount">{{ t('modelPlaza.reference.discount', {
-          fold: (100 - model.discountPercent) / 10,
-          percent: model.discountPercent
-        }) }}</span>
+        <span v-if="discount" class="plaza-discount">{{ t('modelPlaza.reference.discount', discount) }}</span>
       </header>
 
       <button type="button" class="model-id"
@@ -69,12 +66,13 @@ import { useClipboard } from '@/composables/useClipboard'
 import type { PlazaHealth } from '@/api/modelPlaza'
 import PlazaModelHealth from './PlazaModelHealth.vue'
 import PlazaQuote from './PlazaQuote.vue'
-import { plazaPlatformLabel, referenceChargeKey, referenceUnitKey, type ReferenceModel } from './referenceCatalog'
+import { modelCnyDiscount, plazaPlatformLabel, referenceChargeKey, referenceUnitKey, type ReferenceModel } from './referenceCatalog'
 
 const props = defineProps<{ model: ReferenceModel; to: RouteLocationRaw; health?: PlazaHealth; marketUsdToCny?: number }>()
 const { t } = useI18n()
 const { copied, copyToClipboard } = useClipboard()
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 })
+const discount = computed(() => modelCnyDiscount(props.model, props.marketUsdToCny))
 const primaryCharges = computed(() => props.model.charges.slice(0, 2))
 const secondaryCharges = computed(() => props.model.charges.slice(2, 4))
 </script>

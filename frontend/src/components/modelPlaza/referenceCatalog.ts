@@ -7,21 +7,33 @@ export type QuoteCurrency = 'billing' | 'cny'
 
 export const referenceCatalog = {
   ...snapshot,
-  models: snapshot.models.map(model => {
-    const billing = model.charges.find(charge => charge.billing.base > 0)?.billing
-    const discountPercent = billing ? Math.round(10000 * (1 - billing.sale / billing.base)) / 100 : 0
+  models: snapshot.models.map(model => ({
+    ...model,
+    charges: model.charges.map(charge => ({
+      ...charge,
+      cny: {
+        sale: charge.billing.sale * snapshot.yuanPerBillingDollar
+      }
+    }))
+  }))
+}
 
-    return {
-      ...model,
-      discountPercent,
-      charges: model.charges.map(charge => ({
-        ...charge,
-        cny: {
-          sale: charge.billing.sale * snapshot.yuanPerBillingDollar
-        }
-      }))
-    }
-  })
+export function cnyReferencePrice(charge: ReferenceCharge, marketUsdToCny?: number): number | undefined {
+  if (marketUsdToCny === undefined || !Number.isFinite(marketUsdToCny) || marketUsdToCny <= 0) return
+  return charge.billing.base * marketUsdToCny
+}
+
+export function modelCnyDiscount(model: ReferenceModel, marketUsdToCny?: number) {
+  const charge = model.charges.find(charge => charge.billing.base > 0)
+  if (!charge) return
+  const base = cnyReferencePrice(charge, marketUsdToCny)
+  if (base === undefined || charge.cny.sale >= base) return
+
+  const ratio = charge.cny.sale / base
+  return {
+    fold: Math.round(ratio * 1000) / 100,
+    percent: Math.round((1 - ratio) * 10000) / 100
+  }
 }
 
 const formatters = {

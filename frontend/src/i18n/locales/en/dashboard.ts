@@ -737,7 +737,7 @@ export default {
       exchange: 'Current CNY prices use ¥{rate} per $1 of YuYi balance',
       marketExchange: 'Original CNY prices use the BOC FX midpoint of ¥{rate} per USD ({time} Beijing time)',
       currency: { billing: 'Balance price', cny: 'CNY equivalent' },
-      discount: '{percent}% off',
+      discount: '{percent}% off in CNY',
       allCharges: 'All {count} charges',
       successRate: '7-day success rate',
       ttft: 'First token P50',

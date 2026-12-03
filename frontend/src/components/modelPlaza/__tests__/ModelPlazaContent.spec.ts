@@ -29,6 +29,8 @@ it('filters models and shows matching dual-currency quotes and gateway metrics',
     }
   })
 
+  expect(wrapper.find('.plaza-discount').exists()).toBe(false)
+  expect(wrapper.find('.quote-cny s').exists()).toBe(false)
   await flushPromises()
   const cards = wrapper.findAllComponents(PlazaModelCard)
   const openAIModels = referenceCatalog.models.filter(model => model.platform === 'openai')
@@ -42,7 +44,7 @@ it('filters models and shows matching dual-currency quotes and gateway metrics',
   const card = wrapper.getComponent(PlazaModelCard)
   expect(card.text()).toContain('¥1.44')
   expect(card.text()).toContain('$0.72')
-  expect(card.get('.plaza-discount').text()).toBe('28% off')
+  expect(card.get('.plaza-discount').text()).toBe('78.36% off in CNY')
   expect(card.text()).toContain('99.8%')
   expect(card.text()).toContain('900 ms')
   expect(card.text()).toContain('Cache read')
@@ -57,6 +59,7 @@ it('filters models and shows matching dual-currency quotes and gateway metrics',
   })
   expect(wrapper.get('table').text()).toContain('¥0.0288')
   expect(wrapper.get('table').get('.quote-cny s').text()).toContain('¥6.65475')
+  expect(wrapper.get('.plaza-discount').text()).toBe('78.36% off in CNY')
   expect(wrapper.text()).toContain('BOC FX midpoint')
 
   await router.push('/model-plaza?model=claude-fable-5&platform=anthropic')
@@ -64,8 +67,9 @@ it('filters models and shows matching dual-currency quotes and gateway metrics',
   expect(wrapper.get('table').text()).toContain('$19.20')
   expect(wrapper.get('table').text()).toContain('Cache write (1 hour)')
   expect(wrapper.get('table').text()).toContain('¥192.00')
-  expect(wrapper.find('.plaza-discount').exists()).toBe(false)
-  expect(wrapper.get('table').find('s').exists()).toBe(false)
+  expect(wrapper.get('.plaza-discount').text()).toBe('42.3% off in CNY')
+  expect(wrapper.get('table').get('.quote-cny s').text()).toContain('¥66.5475')
+  expect(wrapper.get('table').find('.quote-billing s').exists()).toBe(false)
   expect(wrapper.text()).not.toMatch(/WandAPI/i)
   wrapper.unmount()
 })

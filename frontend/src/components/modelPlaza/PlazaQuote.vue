@@ -5,7 +5,7 @@
         <span class="sr-only">{{ t('modelPlaza.reference.retailPrice') + ' · ' + t('modelPlaza.reference.currency.' + currency) }} </span>
         {{ formatQuote(sale, currency) }}
       </strong>
-      <s v-if="showOriginal && base !== undefined && sale < base" class="quote-original">
+      <s v-if="base !== undefined && sale < base" class="quote-original">
         <span class="sr-only">{{ t(currency === 'cny' ? 'modelPlaza.reference.marketBasePrice' : 'modelPlaza.reference.basePrice') }} </span>
         {{ formatQuote(base, currency) }}
       </s>
@@ -16,17 +16,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { formatQuote, type QuoteCurrency, type ReferenceCharge } from './referenceCatalog'
+import { cnyReferencePrice, formatQuote, type QuoteCurrency, type ReferenceCharge } from './referenceCatalog'
 
 const props = defineProps<{ charge: ReferenceCharge; marketUsdToCny?: number }>()
 const { t } = useI18n()
-const showOriginal = computed(() => props.charge.billing.sale < props.charge.billing.base)
 const quotes = computed<Array<{ currency: QuoteCurrency; sale: number; base?: number }>>(() => [
   { currency: 'billing', ...props.charge.billing },
   {
     currency: 'cny',
     sale: props.charge.cny.sale,
-    base: props.marketUsdToCny === undefined ? undefined : props.charge.billing.base * props.marketUsdToCny
+    base: cnyReferencePrice(props.charge, props.marketUsdToCny)
   }
 ])
 </script>
