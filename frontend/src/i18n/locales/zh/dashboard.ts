@@ -742,7 +742,7 @@ export default {
       exchange: '人民币现价按每 ¥{rate} 兑 $1 羽翼余额换算',
       marketExchange: '划线价按中行现汇买卖中间值 $1 ≈ ¥{rate} 换算（北京时间 {time}）',
       currency: { billing: '余额计费', cny: '人民币等值' },
-      discount: '人民币约 {fold} 折',
+      discount: '约 {fold} 折',
       allCharges: '全部 {count} 项',
       successRate: '7 天调用成功率',
       ttft: '首 Token P50',
