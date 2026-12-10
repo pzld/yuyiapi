@@ -2,7 +2,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
-import i18n, { initI18n } from './i18n'
+import i18n, { getLocale, initI18n, loadLocaleMessages } from './i18n'
 import { useAppStore } from '@/stores/app'
 import { updateFavicon } from '@/utils/branding'
 import { isIOSDevice } from '@/utils/device'
@@ -51,13 +51,18 @@ async function bootstrap() {
   }
   updateFavicon(appStore.siteLogo)
 
-  await initI18n()
+  const initialRoute = router.resolve(router.options.history.location)
+  const startsOnHome = initialRoute.path === '/' || initialRoute.name === 'Home'
+  const localeReady = initI18n(startsOnHome)
 
-  app.use(router)
+  router.beforeResolve((to) => {
+    if (to.name !== 'Home') return loadLocaleMessages(getLocale())
+  })
   app.use(i18n)
+  app.use(router)
 
-  // 等待路由器完成初始导航后再挂载，避免竞态条件导致的空白渲染
-  await router.isReady()
+  // 并行加载语言包和首个页面，两者就绪后再渲染。
+  await Promise.all([localeReady, router.isReady()])
   app.mount('#app')
 }
 

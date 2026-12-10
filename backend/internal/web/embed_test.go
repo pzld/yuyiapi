@@ -968,71 +968,80 @@ func TestServeEmbeddedFrontend(t *testing.T) {
 	})
 }
 
-// Tests for HTMLCache
-func TestHTMLCache(t *testing.T) {
-	t.Run("new_cache_returns_nil", func(t *testing.T) {
-		cache := NewHTMLCache()
-		assert.Nil(t, cache.Get())
-	})
+func TestHomeShell(t *testing.T) {
+	provider := &mockSettingsProvider{settings: map[string]any{
+		"registration_enabled": true,
+		"site_subtitle":        "<script>alert(1)</script>",
+		"doc_url":              "javascript:alert(1)",
+	}}
+	server, err := NewFrontendServer(provider)
+	require.NoError(t, err)
+	router := gin.New()
+	router.Use(server.Middleware())
 
-	t.Run("set_and_get", func(t *testing.T) {
-		cache := NewHTMLCache()
-		cache.SetBaseHTML([]byte("<html></html>"))
+	request := func(path, acceptLanguage, locale, etag string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		req.Header.Set("Accept-Language", acceptLanguage)
+		req.Header.Set("If-None-Match", etag)
+		if locale != "" {
+			req.AddCookie(&http.Cookie{Name: "sub2api_locale", Value: locale})
+		}
+		res := httptest.NewRecorder()
+		router.ServeHTTP(res, req)
+		return res
+	}
 
-		html := []byte("<html><body>test</body></html>")
-		settings := []byte(`{"key":"value"}`)
-		cache.Set(html, settings)
+	home := request("/", "zh-CN, en;q=0.8", "", "")
+	require.Equal(t, http.StatusOK, home.Code)
+	assert.Contains(t, home.Body.String(), `id="home-shell"`)
+	assert.Contains(t, home.Body.String(), "多模型轻松接")
+	assert.Contains(t, home.Body.String(), `href="/register"`)
+	assert.Contains(t, home.Body.String(), `href="/legal/api-quickstart"`)
+	assert.Contains(t, home.Body.String(), "&lt;script&gt;alert(1)&lt;/script&gt;")
+	assert.NotContains(t, home.Body.String(), "<script>alert(1)</script>")
+	etag := home.Header().Get("ETag")
+	assert.Equal(t, http.StatusNotModified, request("/home", "zh-CN", "", etag).Code)
 
-		result := cache.Get()
-		require.NotNil(t, result)
-		assert.Equal(t, html, result.Content)
-		assert.NotEmpty(t, result.ETag)
-	})
+	english := request("/home", "zh-CN", "en", etag)
+	assert.Equal(t, http.StatusOK, english.Code)
+	assert.Contains(t, english.Body.String(), `<html lang="en">`)
+	assert.Contains(t, english.Body.String(), "Connect models.")
+	assert.NotEqual(t, etag, english.Header().Get("ETag"))
 
-	t.Run("invalidate_clears_cache", func(t *testing.T) {
-		cache := NewHTMLCache()
-		cache.SetBaseHTML([]byte("<html></html>"))
+	login := request("/login", "zh-CN", "", etag)
+	assert.Equal(t, http.StatusOK, login.Code)
+	assert.NotContains(t, login.Body.String(), `id="home-shell"`)
+	assert.NotEqual(t, etag, login.Header().Get("ETag"))
 
-		html := []byte("<html><body>test</body></html>")
-		settings := []byte(`{"key":"value"}`)
-		cache.Set(html, settings)
+	provider.settings = map[string]any{"registration_enabled": false}
+	server.InvalidateCache()
+	closed := request("/home", "zh-CN", "", etag)
+	assert.Equal(t, http.StatusOK, closed.Code)
+	assert.Contains(t, closed.Body.String(), `href="/login"`)
+	assert.NotContains(t, closed.Body.String(), `href="/register"`)
 
-		require.NotNil(t, cache.Get())
+	for _, settings := range []map[string]any{
+		{"home_content": "https://example.com/custom"},
+		{"byok_only": true},
+		{"backend_mode_enabled": true},
+	} {
+		provider.settings = settings
+		server.InvalidateCache()
+		assert.NotContains(t, request("/", "zh-CN", "", "").Body.String(), `id="home-shell"`)
+	}
+}
 
-		cache.Invalidate()
-
-		assert.Nil(t, cache.Get())
-	})
-
-	t.Run("etag_changes_with_settings", func(t *testing.T) {
-		cache := NewHTMLCache()
-		cache.SetBaseHTML([]byte("<html></html>"))
-
-		html := []byte("<html><body>test</body></html>")
-
-		cache.Set(html, []byte(`{"v":1}`))
-		etag1 := cache.Get().ETag
-
-		cache.Invalidate()
-		cache.Set(html, []byte(`{"v":2}`))
-		etag2 := cache.Get().ETag
-
-		assert.NotEqual(t, etag1, etag2)
-	})
-
-	t.Run("etag_format", func(t *testing.T) {
-		cache := NewHTMLCache()
-		cache.SetBaseHTML([]byte("<html></html>"))
-
-		cache.Set([]byte("<html></html>"), []byte(`{}`))
-		result := cache.Get()
-
-		// ETag should be quoted
-		assert.True(t, strings.HasPrefix(result.ETag, `"`))
-		assert.True(t, strings.HasSuffix(result.ETag, `"`))
-		// Should contain dash separator
-		assert.Contains(t, result.ETag[1:len(result.ETag)-1], "-")
-	})
+func TestHTMLCacheDoesNotPublishStaleSettings(t *testing.T) {
+	cache := NewHTMLCache()
+	initial, version := cache.Get()
+	require.Nil(t, initial)
+	cache.Invalidate()
+	assert.Nil(t, cache.Set(version, []byte("stale"), []byte(`{}`)))
+	_, current := cache.Get()
+	pages := cache.Set(current, []byte("current"), []byte(`{}`))
+	require.NotNil(t, pages)
+	assert.Equal(t, []byte("current"), pages.page("").content)
+	assert.Regexp(t, `^"[a-f0-9]{32}"$`, pages.page("").etag)
 }
 
 // Benchmark tests

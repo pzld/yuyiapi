@@ -18,7 +18,7 @@
         <div class="home-brand">
           <img
             v-if="showBrandWordmark"
-            src="/brand/yuyiapi-wordmark.png"
+            :src="brandWordmark"
             :alt="siteName"
             class="home-brand-wordmark"
             width="156"
@@ -128,6 +128,7 @@
 </template>
 
 <script setup lang="ts">
+import brandWordmark from '@/assets/brand/yuyiapi-wordmark.webp'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore, useAppStore } from '@/stores'

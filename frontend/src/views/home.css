@@ -441,13 +441,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-intro,
   .terminal-container {
-    animation: home-enter .4s ease-out both;
-  }
-
-  .terminal-container {
-    animation-delay: .08s;
+    animation: home-enter .4s ease-out .08s both;
   }
 
   @keyframes home-enter {

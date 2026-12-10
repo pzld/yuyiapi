@@ -5,7 +5,7 @@
         <RouterLink to="/home" class="byok-brand">
           <img
             v-if="showBrandWordmark"
-            src="/brand/yuyiapi-wordmark.png"
+            :src="brandWordmark"
             :alt="siteName"
             width="144"
             height="48"
@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import brandWordmark from '@/assets/brand/yuyiapi-wordmark.webp'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAppStore, useAuthStore } from '@/stores'

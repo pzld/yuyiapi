@@ -8,70 +8,58 @@ import (
 	"sync"
 )
 
-// HTMLCache manages the cached index.html with injected settings
+// HTMLCache holds all index variants for one public settings snapshot.
 type HTMLCache struct {
-	mu              sync.RWMutex
-	cachedHTML      []byte
-	etag            string
-	baseHTMLHash    string // Hash of the original index.html (immutable after build)
-	settingsVersion uint64 // Incremented when settings change
+	mu      sync.RWMutex
+	pages   *indexPages
+	version uint64
 }
 
-// CachedHTML represents the cache state
-type CachedHTML struct {
-	Content []byte
-	ETag    string
+type indexPage struct {
+	content []byte
+	etag    string
 }
 
-// NewHTMLCache creates a new HTML cache instance
+type indexPages struct {
+	index indexPage
+	home  map[string]indexPage
+}
+
+func (p *indexPages) page(locale string) indexPage {
+	if home, ok := p.home[locale]; ok {
+		return home
+	}
+	return p.index
+}
+
 func NewHTMLCache() *HTMLCache {
 	return &HTMLCache{}
 }
 
-// SetBaseHTML initializes the cache with the base HTML template
-func (c *HTMLCache) SetBaseHTML(baseHTML []byte) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-
-	hash := sha256.Sum256(baseHTML)
-	c.baseHTMLHash = hex.EncodeToString(hash[:8]) // First 8 bytes for brevity
-}
-
-// Invalidate marks the cache as stale
 func (c *HTMLCache) Invalidate() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-
-	c.settingsVersion++
-	c.cachedHTML = nil
-	c.etag = ""
+	c.version++
+	c.pages = nil
 }
 
-// Get returns the cached HTML or nil if cache is stale
-func (c *HTMLCache) Get() *CachedHTML {
+func (c *HTMLCache) Get() (*indexPages, uint64) {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
-
-	if c.cachedHTML == nil {
-		return nil
-	}
-	return &CachedHTML{
-		Content: c.cachedHTML,
-		ETag:    c.etag,
-	}
+	return c.pages, c.version
 }
 
-// Set updates the cache with new rendered HTML
-func (c *HTMLCache) Set(html []byte, settingsJSON []byte) {
+func (c *HTMLCache) Set(version uint64, index, settingsJSON []byte) *indexPages {
+	pages := &indexPages{index: newIndexPage(index), home: renderHomePages(index, settingsJSON)}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-
-	c.cachedHTML = html
-	c.etag = c.generateETag(settingsJSON)
+	if version == c.version && c.pages == nil {
+		c.pages = pages
+	}
+	return c.pages
 }
 
-// generateETag creates an ETag from base HTML hash + settings hash
-func (c *HTMLCache) generateETag(settingsJSON []byte) string {
-	settingsHash := sha256.Sum256(settingsJSON)
-	return `"` + c.baseHTMLHash + "-" + hex.EncodeToString(settingsHash[:8]) + `"`
+func newIndexPage(content []byte) indexPage {
+	hash := sha256.Sum256(content)
+	return indexPage{content: content, etag: `"` + hex.EncodeToString(hash[:16]) + `"`}
 }

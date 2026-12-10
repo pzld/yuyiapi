@@ -2,7 +2,7 @@
   <div class="auth-shell">
     <aside class="auth-brand" :aria-label="siteName">
       <div v-if="settingsLoaded" class="auth-identity">
-        <img v-if="showBrandWordmark" class="auth-wordmark" src="/brand/yuyiapi-wordmark.png" :alt="siteName" width="216" height="72" />
+        <img v-if="showBrandWordmark" class="auth-wordmark" :src="brandWordmark" :alt="siteName" width="216" height="72" />
         <div v-else class="flex items-center gap-3">
           <img :src="siteLogo || '/brand/yuyiapi-icon.png'" alt="" width="40" height="40" class="shrink-0 rounded-control" />
           <span class="text-xl font-semibold">{{ siteName }}</span>
@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import brandWordmark from '@/assets/brand/yuyiapi-wordmark.webp'
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores'

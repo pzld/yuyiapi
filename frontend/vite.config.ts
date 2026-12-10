@@ -140,8 +140,7 @@ export default defineConfig(({ mode }) => {
               return 'vendor-stripe'
             }
 
-            // 其他小型第三方库合并
-            return 'vendor-misc'
+            // 由 Rollup 跟随使用页面拆分其余第三方库，避免入口下载后台功能的依赖。
           }
 
           // 应用代码：按入口点自动分包，不手动干预

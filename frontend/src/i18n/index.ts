@@ -12,6 +12,11 @@ const localeLoaders: Record<LocaleCode, () => Promise<{ default: LocaleMessages 
   zh: () => import('./locales/zh')
 }
 
+const homeLocaleLoaders: typeof localeLoaders = {
+  en: () => import('./locales/en/home'),
+  zh: () => import('./locales/zh/home')
+}
+
 function isLocaleCode(value: string): value is LocaleCode {
   return value === 'en' || value === 'zh'
 }
@@ -41,22 +46,32 @@ export const i18n = createI18n({
 })
 
 const loadedLocales = new Set<LocaleCode>()
+const loadedHomeLocales = new Set<LocaleCode>()
 
-export async function loadLocaleMessages(locale: LocaleCode): Promise<void> {
-  if (loadedLocales.has(locale)) {
-    return
-  }
+export async function loadLocaleMessages(locale: LocaleCode, homeOnly = false): Promise<void> {
+  const isLoaded = () => loadedLocales.has(locale) || (homeOnly && loadedHomeLocales.has(locale))
+  if (isLoaded()) return
 
-  const loader = localeLoaders[locale]
-  const module = await loader()
-  i18n.global.setLocaleMessage(locale, module.default)
-  loadedLocales.add(locale)
+  const loaders = homeOnly ? homeLocaleLoaders : localeLoaders
+  const { default: messages } = await loaders[locale]()
+
+  // A full bundle that finished during this import must not be replaced by home messages.
+  if (isLoaded()) return
+  i18n.global.setLocaleMessage(locale, messages)
+  const loaded = homeOnly ? loadedHomeLocales : loadedLocales
+  loaded.add(locale)
 }
 
-export async function initI18n(): Promise<void> {
+function applyDocumentLocale(locale: LocaleCode) {
+  document.documentElement.lang = locale
+  const secure = location.protocol === 'https:' ? '; Secure' : ''
+  document.cookie = `${LOCALE_KEY}=${locale}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`
+}
+
+export async function initI18n(homeOnly = false): Promise<void> {
   const current = getLocale()
-  await loadLocaleMessages(current)
-  document.documentElement.setAttribute('lang', current)
+  await loadLocaleMessages(current, homeOnly)
+  applyDocumentLocale(current)
 }
 
 export async function setLocale(locale: string): Promise<void> {
@@ -67,7 +82,7 @@ export async function setLocale(locale: string): Promise<void> {
   await loadLocaleMessages(locale)
   i18n.global.locale.value = locale
   localStorage.setItem(LOCALE_KEY, locale)
-  document.documentElement.setAttribute('lang', locale)
+  applyDocumentLocale(locale)
 
   // 同步更新浏览器页签标题，使其跟随语言切换
   const { resolveRouteDocumentTitle } = await import('@/router/title')
