@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log/slog"
+	"math"
 	"net/url"
 	"strconv"
 	"strings"
@@ -162,6 +163,9 @@ func (s *SettingService) BYOKOnly() bool {
 func (s *SettingService) GetPublicSettings(ctx context.Context) (*PublicSettings, error) {
 	keys := []string{
 		SettingKeyRegistrationEnabled,
+		SettingKeyDefaultBalance,
+		SettingKeyAuthSourceDefaultEmailBalance,
+		SettingKeyAuthSourceDefaultEmailGrantOnSignup,
 		SettingKeyEmailVerifyEnabled,
 		SettingKeyForceEmailOnThirdPartySignup,
 		SettingKeyRegistrationEmailSuffixWhitelist,
@@ -310,10 +314,23 @@ func (s *SettingService) GetPublicSettings(ctx context.Context) (*PublicSettings
 	if byokOnly {
 		byokProviders = BYOKProviders()
 	}
+	registrationEnabled := settings[SettingKeyRegistrationEnabled] == "true"
+	var emailSignupCredit float64
+	if registrationEnabled && !byokOnly && settings[SettingKeyBackendModeEnabled] != "true" {
+		defaults := ProviderDefaultGrantSettings{Balance: s.defaultBalanceFromSetting(settings[SettingKeyDefaultBalance])}
+		email := parseProviderDefaultGrantSettings(settings, emailAuthSourceDefaultKeys)
+		if email.GrantOnSignup {
+			defaults = mergeProviderDefaultGrantSettings(defaults, email)
+		}
+		if defaults.Balance > 0 && !math.IsInf(defaults.Balance, 0) {
+			emailSignupCredit = defaults.Balance
+		}
+	}
 	return &PublicSettings{
+		EmailSignupCredit:                   emailSignupCredit,
 		BYOKOnly:                            byokOnly,
 		BYOKProviders:                       byokProviders,
-		RegistrationEnabled:                 settings[SettingKeyRegistrationEnabled] == "true",
+		RegistrationEnabled:                 registrationEnabled,
 		EmailVerifyEnabled:                  emailVerifyEnabled,
 		ForceEmailOnThirdPartySignup:        settings[SettingKeyForceEmailOnThirdPartySignup] == "true",
 		RegistrationEmailSuffixWhitelist:    registrationEmailSuffixWhitelist,
@@ -575,6 +592,7 @@ func (s *SettingService) IsUserErrorViewAllowed(ctx context.Context) bool {
 // A unit test diffs this struct's JSON keys against dto.PublicSettings to catch
 // drift automatically (see setting_service_injection_test.go).
 type PublicSettingsInjectionPayload struct {
+	EmailSignupCredit                   float64                  `json:"email_signup_credit,omitempty"`
 	BYOKOnly                            bool                     `json:"byok_only"`
 	BYOKProviders                       []BYOKProvider           `json:"byok_providers,omitempty"`
 	RegistrationEnabled                 bool                     `json:"registration_enabled"`
@@ -673,6 +691,7 @@ func (s *SettingService) GetPublicSettingsForInjection(ctx context.Context) (any
 	}
 
 	return &PublicSettingsInjectionPayload{
+		EmailSignupCredit:                   settings.EmailSignupCredit,
 		RegistrationEnabled:                 settings.RegistrationEnabled,
 		EmailVerifyEnabled:                  settings.EmailVerifyEnabled,
 		RegistrationEmailSuffixWhitelist:    settings.RegistrationEmailSuffixWhitelist,

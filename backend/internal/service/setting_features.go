@@ -315,12 +315,16 @@ func (s *SettingService) GetDefaultConcurrency(ctx context.Context) int {
 
 // GetDefaultBalance 获取默认余额
 func (s *SettingService) GetDefaultBalance(ctx context.Context) float64 {
-	value, err := s.settingRepo.GetValue(ctx, SettingKeyDefaultBalance)
-	if err != nil {
-		return s.cfg.Default.UserBalance
-	}
+	value, _ := s.settingRepo.GetValue(ctx, SettingKeyDefaultBalance)
+	return s.defaultBalanceFromSetting(value)
+}
+
+func (s *SettingService) defaultBalanceFromSetting(value string) float64 {
 	if v, err := strconv.ParseFloat(value, 64); err == nil && v >= 0 {
 		return v
+	}
+	if s.cfg == nil {
+		return 0
 	}
 	return s.cfg.Default.UserBalance
 }

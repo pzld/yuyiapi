@@ -970,9 +970,11 @@ func TestServeEmbeddedFrontend(t *testing.T) {
 
 func TestHomeShell(t *testing.T) {
 	provider := &mockSettingsProvider{settings: map[string]any{
-		"registration_enabled": true,
-		"site_subtitle":        "<script>alert(1)</script>",
-		"doc_url":              "javascript:alert(1)",
+		"registration_enabled":   true,
+		"email_signup_credit":    0.5,
+		"hide_ccs_import_button": false,
+		"site_subtitle":          "<script>alert(1)</script>",
+		"doc_url":                "javascript:alert(1)",
 	}}
 	server, err := NewFrontendServer(provider)
 	require.NoError(t, err)
@@ -995,7 +997,9 @@ func TestHomeShell(t *testing.T) {
 	require.Equal(t, http.StatusOK, home.Code)
 	assert.Contains(t, home.Body.String(), `id="home-shell"`)
 	assert.Contains(t, home.Body.String(), "多模型轻松接")
-	assert.Contains(t, home.Body.String(), `href="/register"`)
+	assert.Contains(t, home.Body.String(), `href="/register">免费注册`)
+	assert.Contains(t, home.Body.String(), "邮箱注册赠送 $0.5 站内试用额度")
+	assert.Contains(t, home.Body.String(), `href="/legal/api-quickstart#connect-client">CC Switch 一键配置`)
 	assert.Contains(t, home.Body.String(), `href="/legal/api-quickstart"`)
 	assert.Contains(t, home.Body.String(), "&lt;script&gt;alert(1)&lt;/script&gt;")
 	assert.NotContains(t, home.Body.String(), "<script>alert(1)</script>")
@@ -1013,12 +1017,14 @@ func TestHomeShell(t *testing.T) {
 	assert.NotContains(t, login.Body.String(), `id="home-shell"`)
 	assert.NotEqual(t, etag, login.Header().Get("ETag"))
 
-	provider.settings = map[string]any{"registration_enabled": false}
+	provider.settings = map[string]any{"registration_enabled": false, "email_signup_credit": 0.5, "hide_ccs_import_button": true}
 	server.InvalidateCache()
 	closed := request("/home", "zh-CN", "", etag)
 	assert.Equal(t, http.StatusOK, closed.Code)
 	assert.Contains(t, closed.Body.String(), `href="/login"`)
 	assert.NotContains(t, closed.Body.String(), `href="/register"`)
+	assert.NotContains(t, closed.Body.String(), "邮箱注册赠送")
+	assert.NotContains(t, closed.Body.String(), "CC Switch")
 
 	for _, settings := range []map[string]any{
 		{"home_content": "https://example.com/custom"},

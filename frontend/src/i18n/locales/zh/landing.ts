@@ -90,6 +90,9 @@ export default {
     dashboard: '控制台',
     login: '登录',
     getStarted: '立即开始',
+    freeRegistration: '免费注册',
+    signupCredit: '邮箱注册赠送 {amount} 站内试用额度',
+    oneClickSetup: 'CC Switch 一键配置',
     goToDashboard: '进入控制台',
     // 新增：面向用户的价值主张
     heroSubtitle: '多模型轻松接，',

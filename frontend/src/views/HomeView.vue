@@ -77,9 +77,22 @@
               <span>{{ t('home.heroAccent') }}</span>
             </h1>
             <p class="home-intro-description">{{ siteSubtitle }}</p>
+            <ul v-if="signupCredit || showOneClickSetup" class="home-benefits">
+              <li v-if="signupCredit" class="home-benefit home-benefit--credit">
+                <Icon name="gift" size="sm" aria-hidden="true" />
+                <span>{{ t('home.signupCredit', { amount: signupCredit }) }}</span>
+              </li>
+              <li v-if="showOneClickSetup">
+                <router-link to="/legal/api-quickstart#connect-client" class="home-benefit home-benefit--link">
+                  <Icon name="bolt" size="sm" aria-hidden="true" />
+                  <span>{{ t('home.oneClickSetup') }}</span>
+                  <Icon name="arrowRight" size="sm" aria-hidden="true" />
+                </router-link>
+              </li>
+            </ul>
             <div class="home-hero-actions">
               <router-link :to="entryPath" class="btn home-start">
-                {{ isAuthenticated ? t('home.goToDashboard') : t('home.getStarted') }}
+                {{ t(entryLabel) }}
                 <Icon name="arrowRight" size="sm" />
               </router-link>
               <a :href="docUrl" target="_blank" rel="noopener noreferrer" class="btn home-docs">
@@ -175,6 +188,14 @@ const isAuthenticated = computed(() => authStore.isAuthenticated)
 const showRegistration = computed(() =>
   !isAuthenticated.value && !appStore.backendModeEnabled && appStore.cachedPublicSettings?.registration_enabled === true
 )
+const signupCredit = computed(() => {
+  const amount = appStore.cachedPublicSettings?.email_signup_credit
+  if (!showRegistration.value || amount === undefined || !Number.isFinite(amount) || amount <= 0) return ''
+  return '$' + amount.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 20 })
+})
+const showOneClickSetup = computed(
+  () => !appStore.backendModeEnabled && appStore.cachedPublicSettings?.hide_ccs_import_button === false
+)
 const modelPlazaRequiresAuth = computed(
   () => appStore.cachedPublicSettings?.model_plaza_require_auth === true,
 )
@@ -184,6 +205,10 @@ const showModelPlazaEntry = computed(
 const isAdmin = computed(() => authStore.isAdmin)
 const dashboardPath = computed(() => isAdmin.value ? '/admin/dashboard' : '/dashboard')
 const entryPath = computed(() => isAuthenticated.value ? dashboardPath.value : showRegistration.value ? '/register' : '/login')
+const entryLabel = computed(() => {
+  if (isAuthenticated.value) return 'home.goToDashboard'
+  return showRegistration.value ? 'home.freeRegistration' : 'home.getStarted'
+})
 
 const features = [
   { icon: 'server', title: 'unifiedGateway', description: 'unifiedGatewayDesc' },

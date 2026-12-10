@@ -366,6 +366,7 @@ type DefaultSubscriptionSetting struct {
 }
 
 type PublicSettings struct {
+	EmailSignupCredit                   float64                  `json:"email_signup_credit,omitempty"`
 	BYOKOnly                            bool                     `json:"byok_only"`
 	BYOKProviders                       []service.BYOKProvider   `json:"byok_providers,omitempty"`
 	RegistrationEnabled                 bool                     `json:"registration_enabled"`

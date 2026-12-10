@@ -90,6 +90,9 @@ export default {
     dashboard: 'Dashboard',
     login: 'Login',
     getStarted: 'Get Started',
+    freeRegistration: 'Sign up for free',
+    signupCredit: 'Get {amount} in trial credit with email signup',
+    oneClickSetup: 'One-click setup with CC Switch',
     goToDashboard: 'Go to Dashboard',
     // User-focused value proposition
     heroSubtitle: 'Connect models.',

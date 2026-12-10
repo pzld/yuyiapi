@@ -328,6 +328,7 @@ type DefaultSubscriptionSetting struct {
 }
 
 type PublicSettings struct {
+	EmailSignupCredit                   float64
 	BYOKOnly                            bool
 	BYOKProviders                       []BYOKProvider
 	RegistrationEnabled                 bool

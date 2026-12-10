@@ -54,6 +54,33 @@ func (s *settingPublicRepoStub) Delete(ctx context.Context, key string) error {
 	panic("unexpected Delete call")
 }
 
+func TestPublicSettingsEmailSignupCredit(t *testing.T) {
+	for _, tt := range []struct {
+		name, registration, emailGrant, emailBalance, backendMode string
+		want                                                      float64
+	}{
+		{name: "global grant", registration: "true", want: 0.5},
+		{name: "email grant replaces global", registration: "true", emailGrant: "true", emailBalance: "0.25", want: 0.25},
+		{name: "email grant can set zero", registration: "true", emailGrant: "true", emailBalance: "0"},
+		{name: "closed registration"},
+		{name: "backend mode", registration: "true", backendMode: "true"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			svc := NewSettingService(&settingPublicRepoStub{values: map[string]string{
+				SettingKeyRegistrationEnabled:                 tt.registration,
+				SettingKeyDefaultBalance:                      "0.5",
+				SettingKeyAuthSourceDefaultEmailGrantOnSignup: tt.emailGrant,
+				SettingKeyAuthSourceDefaultEmailBalance:       tt.emailBalance,
+				SettingKeyBackendModeEnabled:                  tt.backendMode,
+			}}, &config.Config{})
+
+			payload, err := svc.GetPublicSettingsForInjection(context.Background())
+			require.NoError(t, err)
+			require.Equal(t, tt.want, payload.(*PublicSettingsInjectionPayload).EmailSignupCredit)
+		})
+	}
+}
+
 func TestSettingService_GetPublicSettings_ExposesRegistrationEmailSuffixWhitelist(t *testing.T) {
 	repo := &settingPublicRepoStub{
 		values: map[string]string{
