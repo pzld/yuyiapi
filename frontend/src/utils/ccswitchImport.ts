@@ -5,11 +5,11 @@ import { buildCodexApiKeyAuthConfig } from '@/utils/codexAuthConfig'
 export const OPENAI_CC_SWITCH_CODEX_MODEL = 'gpt-6.1-sol'
 export const GROK_CC_SWITCH_MODEL = 'grok-4.5'
 
-export type CcSwitchClientType = 'claude' | 'gemini'
+export type CcSwitchClientType = 'claude' | 'codex' | 'gemini' | 'grokbuild' | 'opencode'
 export type BYOKCcSwitchClientType = 'claude' | 'codex'
 
 export interface CcSwitchImportConfig {
-  app: string
+  app: CcSwitchClientType
   endpoint: string
   model?: string
 }
@@ -21,6 +21,7 @@ export interface CcSwitchImportDeeplinkInput {
   providerName: string
   apiKey: string
   usageScript: string
+  model?: string
 }
 
 export function buildBYOKCcSwitchImportDeeplink(input: {
@@ -83,6 +84,13 @@ function withoutTrailingSlashes(baseUrl: string): string {
   return baseUrl.replace(/\/+$/, '')
 }
 
+export function ccSwitchClientEndpoint(baseUrl: string, platform: GroupPlatform, client: CcSwitchClientType): string {
+  const root = withoutTrailingSlashes(baseUrl.trim()).replace(/\/v1(?:beta)?$/i, '')
+  if (client === 'grokbuild' || client === 'opencode') return withV1Endpoint(root)
+  if (platform === 'antigravity' && client !== 'codex') return `${root}/antigravity`
+  return root
+}
+
 export function resolveCcSwitchImportConfig(
   platform: GroupPlatform | undefined | null,
   clientType: CcSwitchClientType,
@@ -122,7 +130,13 @@ export function resolveCcSwitchImportConfig(
 }
 
 export function buildCcSwitchImportDeeplink(input: CcSwitchImportDeeplinkInput): string {
-  const config = resolveCcSwitchImportConfig(input.platform, input.clientType, input.baseUrl)
+  const config: CcSwitchImportConfig = input.model
+    ? {
+        app: input.clientType,
+        endpoint: ccSwitchClientEndpoint(input.baseUrl, input.platform ?? 'anthropic', input.clientType)
+      }
+    : resolveCcSwitchImportConfig(input.platform, input.clientType, input.baseUrl)
+  const model = input.model ?? config.model
   const entries: [string, string][] = [
     ['resource', 'provider'],
     ['app', config.app],
@@ -136,15 +150,27 @@ export function buildCcSwitchImportDeeplink(input: CcSwitchImportDeeplinkInput):
     ['usageAutoInterval', '30']
   ]
 
-  if (config.model) {
-    entries.splice(2, 0, ['model', config.model])
+  if (input.model) {
+    entries.push(['apiFormat', {
+      claude: 'anthropic', codex: 'openai_responses', gemini: 'gemini_native',
+      grokbuild: 'openai_responses', opencode: 'openai_chat'
+    }[config.app]])
+    // Keep usage lookups on the gateway root even for dedicated client endpoints.
+    entries.push(['usageBaseUrl', withoutTrailingSlashes(input.baseUrl)])
+    if (config.app === 'claude') {
+      entries.push(['haikuModel', input.model], ['sonnetModel', input.model], ['opusModel', input.model])
+    }
+  }
+
+  if (model) {
+    entries.push(['model', model])
   }
 
   if (config.app === 'codex') {
     // CC Switch's embedded-config import preserves provider auth and headers.
     // It deliberately leaves global [features] settings to the user.
     const codexConfig = `model_provider = "yuyiapi"
-model = ${JSON.stringify(config.model)}
+model = ${JSON.stringify(model)}
 web_search = "live"
 
 [model_providers.yuyiapi]

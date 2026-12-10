@@ -1176,6 +1176,17 @@ func (h *GatewayHandler) Models(c *gin.Context) {
 	}
 
 	if platform == service.PlatformComposite {
+		// Client setup needs models for the selected API rather than the union
+		// of all public routes, which also includes System One models.
+		switch protocol := c.Query("protocol"); protocol {
+		case service.CompositeRouteEndpointMessages, service.CompositeRouteEndpointChatCompletions:
+			models := h.compositeAvailableModels(c.Request.Context(), groupID, protocol, false)
+			if apiKey.Group.ModelAllowlistEnabled() {
+				models = apiKey.Group.ModelAllowlist.FilterForListing(models)
+			}
+			writeModelsList(c, platform, service.FilterCodexModelIDsForGroup(models, apiKey.Group))
+			return
+		}
 		availableModels := h.compositeAvailableModels(c.Request.Context(), groupID, "", true)
 		if apiKey != nil && apiKey.Group != nil && apiKey.Group.ModelAllowlistEnabled() {
 			source := availableModels

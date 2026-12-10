@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick, reactive } from 'vue'
 
-import type { ApiKey } from '@/types'
+import type { ApiKey, Group } from '@/types'
 import { keysAPI } from '@/api'
 import KeysView from '../KeysView.vue'
 
@@ -363,6 +363,51 @@ describe('user KeysView column settings', () => {
     } finally {
       wrapper.unmount()
       openWindow.mockRestore()
+    }
+  })
+
+  it('imports the selected Composite model into Codex only after confirmation', async () => {
+    const key = {
+      ...createApiKey(),
+      group_id: 42,
+      group: { id: 42, name: 'Composite', platform: 'composite' } as Group
+    }
+    listKeys.mockResolvedValueOnce({ items: [key], total: 1, page: 1, page_size: 20, pages: 1 })
+    getPublicSettings.mockResolvedValue({ api_base_url: 'https://api.example.com/v1' })
+    const fetchModels = vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+      new Response(JSON.stringify({ models: [{ slug: 'gpt-6.2-sol' }, { slug: 'deepseek-v4-pro' }] }))
+    )
+    const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
+    const wrapper = await mountView()
+    try {
+      await getButtonByText(wrapper, 'keys.importToCcSwitch').trigger('click')
+      const dialog = wrapper.get('[role="dialog"]')
+      expect(openWindow).not.toHaveBeenCalled()
+
+      await getButtonByText(dialog, 'Codex CLI / Desktop').trigger('click')
+      await flushPromises()
+      expect(fetchModels).toHaveBeenCalledWith(
+        expect.stringMatching(/^https:\/\/api\.example\.com\/v1\/models\?client_version=/),
+        expect.objectContaining({ headers: expect.objectContaining({ Authorization: 'Bearer sk-test-key' }) })
+      )
+      expect(dialog.get('button.btn-primary').attributes('disabled')).toBeDefined()
+      await dialog.get('select').setValue('deepseek-v4-pro')
+      expect(openWindow).not.toHaveBeenCalled()
+      await dialog.get('button.btn-primary').trigger('click')
+
+      const url = new URL(String(openWindow.mock.calls[0]?.[0]))
+      expect(Object.fromEntries(url.searchParams)).toMatchObject({
+        app: 'codex',
+        apiFormat: 'openai_responses',
+        endpoint: 'https://api.example.com',
+        model: 'deepseek-v4-pro'
+      })
+      const { config } = JSON.parse(atob(url.searchParams.get('config') || ''))
+      expect(config).toContain('model = "deepseek-v4-pro"')
+    } finally {
+      wrapper.unmount()
+      openWindow.mockRestore()
+      fetchModels.mockRestore()
     }
   })
 

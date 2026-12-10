@@ -339,7 +339,17 @@ export default {
       claudeCode: 'Claude Code',
       claudeCodeDesc: '导入为 Claude Code 配置',
       geminiCli: 'Gemini CLI',
-      geminiCliDesc: '导入为 Gemini CLI 配置'
+      geminiCliDesc: '导入为 Gemini CLI 配置',
+      defaultModel: '默认模型',
+      chooseModel: '选择默认模型',
+      confirm: '确认导入',
+      confirmSummary: '将为 {client} 添加配置，默认使用 {model}。',
+      loadError: '无法读取此密钥的模型列表。请检查余额、订阅或密钥的 IP 限制后重试。',
+      noModels: '当前客户端没有可导入的模型。',
+      inactiveKey: '密钥处于不可用状态，请检查密钥状态和额度。',
+      noClients: '此分组暂无支持一键导入的客户端。',
+      launchHint: '请先安装并启动 CC Switch。确认后，浏览器会尝试打开客户端。',
+      download: '下载 CC Switch',
     },
     // 配额和有效期
     quotaLimit: '额度限制',
