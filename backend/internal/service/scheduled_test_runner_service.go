@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"errors"
+	"log/slog"
 	"sync"
 	"time"
 
@@ -61,6 +63,12 @@ func (s *ScheduledTestRunnerService) Start() {
 			logger.LegacyPrintf("service.scheduled_test_runner", "[ScheduledTestRunner] not started (invalid schedule): %v", err)
 			return
 		}
+		if s.cfg != nil && s.cfg.WandModelSync.AccountID > 0 {
+			accountID := s.cfg.WandModelSync.AccountID
+			interval := time.Duration(s.cfg.WandModelSync.IntervalMinutes) * time.Minute
+			job := cron.FuncJob(func() { s.runWandModelSync(accountID) })
+			c.Schedule(cron.Every(interval), cron.NewChain(cron.SkipIfStillRunning(cron.DiscardLogger)).Then(job))
+		}
 		s.cron = c
 		s.cron.Start()
 		logger.LegacyPrintf("service.scheduled_test_runner", "[ScheduledTestRunner] started (tick=every minute)")
@@ -82,6 +90,20 @@ func (s *ScheduledTestRunnerService) Stop() {
 			}
 		}
 	})
+}
+
+func (s *ScheduledTestRunnerService) runWandModelSync(accountID int64) {
+	catalog, err := s.accountTestSvc.RefreshWandModelCatalog(context.Background(), accountID)
+	if err != nil {
+		var syncErr *UpstreamModelSyncError
+		message := "Failed to read the configured account"
+		if errors.As(err, &syncErr) {
+			message = syncErr.SafeMessage()
+		}
+		slog.Warn("WandAPI model catalog refresh failed", "account_id", accountID, "reason", message)
+		return
+	}
+	slog.Info("WandAPI model catalog refreshed", "account_id", accountID, "model_count", len(catalog.Models))
 }
 
 func (s *ScheduledTestRunnerService) runScheduled() {

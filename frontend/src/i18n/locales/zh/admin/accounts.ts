@@ -971,6 +971,14 @@ export default {
       searchModels: '搜索模型...',
       noMatchingModels: '没有匹配的模型',
       fillRelatedModels: '同步最新支持模型',
+      wandCatalog: {
+        title: 'WandAPI 模型目录',
+        refresh: '立即拉取',
+        updated: '上次成功拉取于 {time}，共 {count} 个模型',
+        missingTotal: '本地定价表缺少 {count} 个模型',
+        missingPrice: '待核对定价',
+        empty: '还没有同步记录。'
+      },
       syncUpstreamModels: '同步上游支持的模型',
       syncUpstreamModelsLoading: '同步上游中...',
       syncUpstreamModelsSuccess: '已从上游同步 {count} 个新模型（上游共 {total} 个）',

@@ -644,6 +644,22 @@ export async function syncUpstreamModels(id: number): Promise<SyncUpstreamModels
   return data
 }
 
+export interface WandModelCatalog {
+  models: string[]
+  synced_at: string
+  missing_from_pricing_catalog: string[]
+}
+
+export async function getWandModelCatalog(id: number, signal?: AbortSignal): Promise<WandModelCatalog | null> {
+  const { data } = await apiClient.get<WandModelCatalog | null>(`/admin/accounts/${id}/models/wand-catalog`, { signal })
+  return data
+}
+
+export async function refreshWandModelCatalog(id: number, signal?: AbortSignal): Promise<WandModelCatalog> {
+  const { data } = await apiClient.post<WandModelCatalog>(`/admin/accounts/${id}/models/wand-catalog`, undefined, { signal })
+  return data
+}
+
 export interface SyncUpstreamPreviewParams {
   platform: string
   type: string

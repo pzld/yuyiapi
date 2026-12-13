@@ -91,6 +91,7 @@ type Config struct {
 	Default                 DefaultConfig                 `mapstructure:"default"`
 	RateLimit               RateLimitConfig               `mapstructure:"rate_limit"`
 	Pricing                 PricingConfig                 `mapstructure:"pricing"`
+	WandModelSync           WandModelSyncConfig           `mapstructure:"wand_model_sync"`
 	Gateway                 GatewayConfig                 `mapstructure:"gateway"`
 	APIKeyAuth              APIKeyAuthCacheConfig         `mapstructure:"api_key_auth_cache"`
 	APIKeyCreate            APIKeyCreateConfig            `mapstructure:"api_key_create"`
@@ -113,6 +114,12 @@ type Config struct {
 
 	// Enforce only API-key spending windows in simple mode.
 	SimpleModeKeyRateLimitEnabled bool `mapstructure:"simple_mode_key_rate_limit_enabled" yaml:"simple_mode_key_rate_limit_enabled"`
+}
+
+// WandModelSyncConfig controls periodic WandAPI catalog discovery. Account ID 0 disables polling.
+type WandModelSyncConfig struct {
+	AccountID       int64 `mapstructure:"account_id"`
+	IntervalMinutes int   `mapstructure:"interval_minutes"`
 }
 
 // SimpleModeConfig controls startup behavior in simple mode.
@@ -2447,6 +2454,8 @@ func setDefaults() {
 	viper.SetDefault("pricing.fallback_file", "./resources/model-pricing/model_prices_and_context_window.json")
 	viper.SetDefault("pricing.override_file", "")
 	viper.SetDefault("pricing.update_interval_hours", 24)
+	viper.SetDefault("wand_model_sync.account_id", 0)
+	viper.SetDefault("wand_model_sync.interval_minutes", 30)
 	viper.SetDefault("pricing.hash_check_interval_minutes", 10)
 
 	// 本地进程插件。插件必须由管理员手动上传，项目默认不携带任何插件能力。
@@ -2817,6 +2826,12 @@ func setEnvReachableDefaults() {
 }
 
 func (c *Config) Validate() error {
+	if c.WandModelSync.AccountID < 0 {
+		return fmt.Errorf("wand_model_sync.account_id cannot be negative")
+	}
+	if c.WandModelSync.AccountID > 0 && (c.WandModelSync.IntervalMinutes < 1 || c.WandModelSync.IntervalMinutes > 1440) {
+		return fmt.Errorf("wand_model_sync.interval_minutes must be between 1 and 1440")
+	}
 	if c.Gateway.MinOutputTokens < 16 {
 		return fmt.Errorf("gateway.min_output_tokens must be at least 16")
 	}

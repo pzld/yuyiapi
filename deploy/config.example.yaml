@@ -1175,6 +1175,13 @@ pricing:
   hash_check_interval_minutes: 10
 
 # =============================================================================
+# WandAPI model catalog polling. Account ID 0 disables polling.
+# WandAPI 模型目录自动同步。账号 ID 为 0 时关闭。
+# wand_model_sync:
+#   account_id: 0
+#   interval_minutes: 30
+
+# =============================================================================
 # Billing Configuration
 # 计费配置
 # =============================================================================

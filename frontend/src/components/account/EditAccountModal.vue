@@ -3353,6 +3353,12 @@
         </div>
       </div>
 
+      <WandModelCatalogPanel
+        v-if="show && isWandCatalogAccount"
+        :key="account.id"
+        :account-id="account.id"
+      />
+
       <!-- Group Selection - 仅标准模式显示 -->
       <GroupSelector
         v-model="form.group_ids"
@@ -3440,6 +3446,7 @@ import type {
   TempUnschedulableScope
 } from '@/types'
 import BaseDialog from '@/components/common/BaseDialog.vue'
+import WandModelCatalogPanel from './WandModelCatalogPanel.vue'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import Select from '@/components/common/Select.vue'
 import HelpTooltip from '@/components/common/HelpTooltip.vue'
@@ -3544,6 +3551,22 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const isWandCatalogAccount = computed(() => {
+  const account = props.account
+  if (!account || (account.type !== 'apikey' && account.type !== 'upstream')) return false
+  const credentials = account.credentials
+  const baseUrls = credentials?.api_base_urls as Record<string, unknown> | undefined
+  const baseUrl = credentials?.api_protocol === 'adaptive' && typeof baseUrls?.chat_completions === 'string'
+    ? baseUrls.chat_completions
+    : credentials?.base_url
+  if (typeof baseUrl !== 'string') return false
+  try {
+    const url = new URL(baseUrl.trim())
+    return url.origin === 'https://api.wandapi.com' && !url.username && !url.password
+  } catch {
+    return false
+  }
+})
 const emit = defineEmits<{
   close: []
   updated: [account: Account]

@@ -854,6 +854,14 @@ export default {
       searchModels: 'Search models...',
       noMatchingModels: 'No matching models',
       fillRelatedModels: 'Sync latest supported models',
+      wandCatalog: {
+        title: 'WandAPI model catalog',
+        refresh: 'Fetch now',
+        updated: 'Last successful fetch: {time} · {count} models',
+        missingTotal: '{count} models are missing from the local pricing catalog',
+        missingPrice: 'Pricing review needed',
+        empty: 'No sync results yet.'
+      },
       syncUpstreamModels: 'Sync upstream supported models',
       syncUpstreamModelsLoading: 'Syncing upstream...',
       syncUpstreamModelsSuccess: 'Synced {count} new model(s) from upstream ({total} upstream total)',

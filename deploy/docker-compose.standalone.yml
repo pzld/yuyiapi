@@ -93,6 +93,8 @@ services:
       # Timezone Configuration
       # =======================================================================
       - TZ=${TZ:-Asia/Shanghai}
+      - WAND_MODEL_SYNC_ACCOUNT_ID=${WAND_MODEL_SYNC_ACCOUNT_ID:-}
+      - WAND_MODEL_SYNC_INTERVAL_MINUTES=${WAND_MODEL_SYNC_INTERVAL_MINUTES:-}
 
       # =======================================================================
       # Gemini OAuth Configuration (optional)

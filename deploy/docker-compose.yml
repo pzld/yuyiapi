@@ -124,6 +124,8 @@ services:
       # Common values: Asia/Shanghai, America/New_York, Europe/London, UTC
       # =======================================================================
       - TZ=${TZ:-Asia/Shanghai}
+      - WAND_MODEL_SYNC_ACCOUNT_ID=${WAND_MODEL_SYNC_ACCOUNT_ID:-}
+      - WAND_MODEL_SYNC_INTERVAL_MINUTES=${WAND_MODEL_SYNC_INTERVAL_MINUTES:-}
 
       # =======================================================================
       # Gemini OAuth Configuration (for Gemini accounts)
