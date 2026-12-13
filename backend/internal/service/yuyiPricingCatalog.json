@@ -576,6 +576,19 @@
       ]
     },
     {
+      "id": "gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "platform": "openai",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 128000,
+      "charges": [
+        {"type": "prompt", "unit": "per_M_tokens", "billing": {"base": 8.0, "sale": 3.84}},
+        {"type": "completion", "unit": "per_M_tokens", "billing": {"base": 40.0, "sale": 19.2}},
+        {"type": "cache_read", "unit": "per_M_tokens", "billing": {"base": 0.4, "sale": 0.192}},
+        {"type": "cache_write", "unit": "per_M_tokens", "billing": {"base": 10.0, "sale": 4.8}}
+      ]
+    },
+    {
       "id": "gpt-6-astra",
       "displayName": "GPT-6 Astra",
       "platform": "openai",
