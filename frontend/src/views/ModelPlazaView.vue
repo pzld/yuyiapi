@@ -7,7 +7,7 @@
   <!-- 独立形态:自带导航条(logo/站名 + 登录/回后台) -->
   <div v-else class="plaza-page min-h-screen">
     <PlazaNavBar />
-    <main class="mx-auto max-w-[90rem] px-4 pb-10 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+    <main class="mx-auto max-w-[90rem] px-4 pb-10 pt-3 sm:px-6 sm:pt-4 lg:px-8">
       <ModelPlazaContent />
     </main>
   </div>

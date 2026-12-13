@@ -188,7 +188,7 @@ function resetFilters() {
 <style scoped>
 .plaza { color: rgb(var(--ui-foreground)); }
 .plaza-muted { color: rgb(var(--ui-muted)); }
-.plaza-intro { padding: clamp(1.5rem, 5vw, 4.25rem) 0 clamp(1.8rem, 5vw, 4rem); text-align: center; }
+.plaza-intro { padding: .5rem 0 clamp(1.25rem, 3vw, 2rem); text-align: center; }
 .plaza-title { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 780; line-height: 1.15; letter-spacing: -.045em; }
 .plaza-catalog { display: grid; gap: 1.25rem; }
 section { container-type: inline-size; }
