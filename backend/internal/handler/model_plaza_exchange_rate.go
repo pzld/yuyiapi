@@ -90,7 +90,7 @@ func fetchPlazaExchangeRate(ctx context.Context) (*plazaExchangeRate, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return nil, errors.New("exchange rate page unavailable")
 	}
@@ -114,7 +114,7 @@ func parseBOCExchangeRate(body io.Reader) (*plazaExchangeRate, error) {
 			var value strings.Builder
 			for node := range cell.Descendants() {
 				if node.Type == html.TextNode {
-					value.WriteString(node.Data)
+					_, _ = value.WriteString(node.Data)
 				}
 			}
 			cells = append(cells, strings.TrimSpace(value.String()))

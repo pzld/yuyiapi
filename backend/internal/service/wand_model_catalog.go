@@ -86,7 +86,11 @@ func (s *AccountTestService) RefreshWandModelCatalog(ctx context.Context, id int
 	if err != nil {
 		return nil, err
 	}
-	return result.(*WandModelCatalog), nil
+	catalog, ok := result.(*WandModelCatalog)
+	if !ok || catalog == nil {
+		return nil, newUpstreamModelSyncInternalError("Invalid WandAPI catalog refresh result", nil)
+	}
+	return catalog, nil
 }
 
 func (s *AccountTestService) refreshWandModelCatalog(ctx context.Context, id int64) (*WandModelCatalog, error) {

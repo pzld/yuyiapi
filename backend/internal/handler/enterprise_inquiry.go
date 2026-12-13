@@ -90,7 +90,7 @@ func (h *EnterpriseInquiryHandler) List(c *gin.Context) {
 		inquiryDatabaseError(c, err)
 		return
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 
 	items := make([]enterpriseInquiry, 0, pageSize)
 	for rows.Next() {

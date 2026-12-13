@@ -135,7 +135,7 @@ func (s *BYOKService) Credentials(ctx context.Context, userID int64) ([]BYOKCred
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	result := []BYOKCredential{}
 	for rows.Next() {
 		var credential BYOKCredential
@@ -157,7 +157,7 @@ func (s *BYOKService) EnabledKeys(ctx context.Context, userID int64) ([]int64, e
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	keys := []int64{}
 	for rows.Next() {
 		var id int64
